@@ -217,6 +217,5 @@ $("favoritesToggle").addEventListener("click",()=>{onlyFavorites=!onlyFavorites;
 $("clearCart").addEventListener("click",()=>{cart=[];save();updateCart()});
 $("checkoutOpen").addEventListener("click",()=>{if(cart.length)location.href="checkout.html"});
 $("topCartButton").addEventListener("click",e=>{e.preventDefault();$("cart").scrollIntoView({behavior:"smooth"})});
-$("checkoutForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){$("checkoutMessage").textContent="Avval savatchaga mahsulot qo‘shing.";return}const order={id:"NS-"+Date.now().toString().slice(-8),createdAt:new Date().toISOString(),customer:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),address:$("customerAddress").value.trim(),items:cart.map(x=>({...x})),total:cart.reduce((s,x)=>s+x.price*x.qty,0),status:"Yangi"};const orders=read("nextshop_orders",[]);orders.unshift(order);localStorage.setItem("nextshop_orders",JSON.stringify(orders));cart=[];save();updateCart();$("checkoutForm").reset();$("checkoutMessage").textContent="Rahmat! Buyurtmangiz "+order.id+" raqami bilan saqlandi.";});
 const params=new URLSearchParams(location.search);if(params.has("category"))category.value=params.get("category");render();updateCart();
 })();
