@@ -35,6 +35,22 @@
     </div>
 </header>
 
+<section class="showcase3d" id="showcase3d" aria-label="Three.js 3D mahsulotlar karuseli">
+  <div class="showcase3d-heading">
+    <span class="tag">NEXT SHOP • THREE.JS 3D</span>
+    <h2>Trenddagi mahsulotlar</h2>
+    <p>Haqiqiy 3D fazoda yangi kolleksiyani kashf eting</p>
+  </div>
+  <div class="three-carousel-wrap" id="threeCarouselWrap">
+    <canvas id="carousel3dCanvas" aria-label="Uch o‘lchamli aylanuvchi mahsulotlar"></canvas>
+    <button class="carousel3d-arrow prev" id="carouselPrev" type="button" aria-label="Oldingi mahsulot">‹</button>
+    <button class="carousel3d-arrow next" id="carouselNext" type="button" aria-label="Keyingi mahsulot">›</button>
+  </div>
+  <div class="three-active-product"><span id="threeProductCategory">SPORT</span><h3 id="threeProductName">Nike sport krossovka</h3><p id="threeProductPrice">450 000 so‘m</p><a class="three-product-cta" href="#products">Mahsulotlarni ko‘r <span>↗</span></a></div>
+  <div class="carousel3d-dots" id="carouselDots" aria-label="Karusel slaydlari"></div>
+  <p class="carousel3d-note">Sichqoncha bilan sudrang yoki strelkalardan foydalaning</p>
+</section>
+
 <section class="hero" id="home">
     <div class="hero-content">
         <span class="tag">SMART SHOPPING EXPERIENCE</span>
@@ -44,28 +60,6 @@
     </div>
     <div class="hero-circle">N</div>
 </section>
-
-
-<section class="showcase3d" id="showcase3d" aria-label="3D mahsulotlar karuseli">
-  <div class="showcase3d-heading">
-   <span class="tag">NEXT SHOP • 3D SHOWCASE</span>
-   <h2>Trenddagi mahsulotlar</h2>
-   <p>Yangi kolleksiyani 3D karuselda kashf eting</p>
-  </div>
-  <div class="carousel3d-wrap">
-   <button class="carousel3d-arrow prev" id="carouselPrev" type="button" aria-label="Oldingi mahsulot">‹</button>
-   <div class="carousel3d" id="carousel3d">
-    <article class="carousel3d-card"><img src="https://images.uzum.uz/d6itbmq1146th72s4n4g/t_product_540_high.jpg" alt="Nike sport krossovka"><span>SPORT</span><h3>Nike sport krossovka</h3><p>450 000 so‘m</p><a href="#products">Mahsulotlarni ko‘r ↗</a></article>
-    <article class="carousel3d-card"><img src="https://images.uzum.uz/d23hmqd2lln1ps3bjhsg/t_product_540_high.jpg" alt="Oq futbolka"><span>ESSENTIAL</span><h3>Oq futbolka</h3><p>95 000 so‘m</p><a href="#products">Mahsulotlarni ko‘r ↗</a></article>
-    <article class="carousel3d-card"><img src="https://images.uzum.uz/d9d1eobsv8vsdeua4bl0/t_product_540_high.jpg" alt="Qora huddi"><span>CASUAL</span><h3>Qora huddi</h3><p>220 000 so‘m</p><a href="#products">Mahsulotlarni ko‘r ↗</a></article>
-    <article class="carousel3d-card"><img src="https://images.uzum.uz/d9eaada1146g73hu6u8g/t_product_540_high.jpg" alt="Klassik ko‘ylak"><span>CLASSIC</span><h3>Klassik ko‘ylak</h3><p>180 000 so‘m</p><a href="#products">Mahsulotlarni ko‘r ↗</a></article>
-    <article class="carousel3d-card"><img src="https://images.uzum.uz/dba8rj9ndubc73ckol80/t_product_540_high.jpg" alt="Qishki kurtka"><span>SEASONAL</span><h3>Qishki kurtka</h3><p>550 000 so‘m</p><a href="#products">Mahsulotlarni ko‘r ↗</a></article>
-   </div>
-   <button class="carousel3d-arrow next" id="carouselNext" type="button" aria-label="Keyingi mahsulot">›</button>
-  </div>
-  <div class="carousel3d-dots" id="carouselDots" aria-label="Karusel slaydlari"></div>
-  <p class="carousel3d-note">Sichqoncha bilan aylantiring yoki strelkalardan foydalaning</p>
- </section>
 
 <section class="products-section" id="products">
     <div class="section-title">
@@ -268,7 +262,7 @@
     <div class="auth-panel" id="authPanel"></div>
 </div>
 
-<script src="carousel.js"></script>
+<script type="module" src="carousel3d.js"></script>
 <script src="script.js"></script>
 <script src="auth.js"></script>
 <script src="enhancements.js"></script>
