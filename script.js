@@ -188,6 +188,9 @@ const products = [
     }
 ];
 
+// 3D karusel va boshqa modullar uchun umumiy mahsulotlar ro‘yxati.
+window.NEXT_SHOP_PRODUCTS = products;
+
 // =====================================
 // MAHSULOTLARNI SAYTGA CHIQARISH
 // =====================================
