@@ -267,5 +267,14 @@
 <script type="module" src="carousel3d.js"></script>
 <script src="auth.js"></script>
 <script src="enhancements.js"></script>
+<script>
+(function(){
+ try{
+  var cart=JSON.parse(localStorage.getItem('nextshop_cart')||'[]');
+  var count=Array.isArray(cart)?cart.reduce(function(s,p){return s+Number(p.qty||1)},0):0;
+  var el=document.getElementById('headerCartCount');if(el)el.textContent=count;
+ }catch(e){}
+})();
+</script>
 </body>
 </html>
