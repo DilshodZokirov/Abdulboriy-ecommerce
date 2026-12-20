@@ -1132,6 +1132,15 @@ body[data-theme="light"] .look-item-info .look-store-name { color: #64748b; }
 .cart-empty{color:#aab8ca;padding:12px 0}
 @media(max-width:520px){.product-tools{align-items:stretch}.sort-control{width:100%;justify-content:space-between}.sort-control select{flex:1;min-width:0}.product-extra-actions{grid-template-columns:1fr}.cart-panel{padding:14px}}
 
+/* HEADER SCROLL FIX: header scrolls naturally with the page; never sticky/fixed */
+.header,
+.product-page-header {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    z-index: auto !important;
+}
+ 
 /* HEADER FIX: keep the brand and navigation on one line on desktop */
 .header {
     padding: 14px 3%;
