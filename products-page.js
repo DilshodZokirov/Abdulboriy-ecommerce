@@ -195,13 +195,18 @@ const latestClothes=products.filter(p=>p.category==="Kiyim").slice(-6);
 const priceOf=p=>Number(String(p.price).replace(/[^0-9]/g,""))||0;
 const save=()=>{localStorage.setItem("nextshop_cart",JSON.stringify(cart));localStorage.setItem("nextshop_favorites",JSON.stringify([...favorites]))};
 function updateCart(){
- const count=cart.reduce((s,p)=>s+p.qty,0),total=cart.reduce((s,p)=>s+p.price*p.qty,0);
- $("cartCount").textContent=count;$("cartCountTop").textContent=count;$("cartTotal").textContent=money(total);
+ const count=cart.reduce((s,p)=>s+p.qty,0);
+ const topCount=$("cartCountTop");if(topCount)topCount.textContent=count;
  const headerCount=document.getElementById("headerCartCount");if(headerCount)headerCount.textContent=count;
- const host=$("cartItems");host.replaceChildren();
+ const host=$("cartItems");
+ // The cart now lives on cart.html, so the product catalog only updates the header badge.
+ if(!host)return;
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ $("cartCount").textContent=count;$("cartTotal").textContent=money(total);
+ host.replaceChildren();
  if(!cart.length){const p=document.createElement("p");p.className="cart-empty";p.textContent="Savatcha hozircha bo‘sh. Mahsulot tanlab boshlang!";host.append(p)}
- cart.forEach(item=>{const row=document.createElement("div");row.className="cart-item catalog-cart-item";const title=document.createElement("span");title.textContent=item.name+" × "+item.qty;const price=document.createElement("strong");price.textContent=money(item.price*item.qty);const controls=document.createElement("div");controls.className="qty-controls";[["−",-1],["+",1]].forEach(([label,delta])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",label+" "+item.name);b.onclick=()=>{const found=cart.find(x=>x.name===item.name);if(!found)return;found.qty+=delta;if(found.qty<1)cart=cart.filter(x=>x.name!==item.name);save();updateCart()};controls.append(b)});row.append(title,price,controls);host.append(row)});
- $("checkoutOpen").disabled=!cart.length;
+ cart.forEach(item=>{const row=document.createElement("div");row.className="cart-item catalog-cart-item";const title=document.createElement("span");title.textContent=item.name+" × "+item.qty;const price=document.createElement("strong");price.textContent=money(item.price*item.qty);const controls=document.createElement("div");controls.className="qty-controls";[["−",-1],["+",1]].forEach(([label,delta])=>{const btn=document.createElement("button");btn.type="button";btn.textContent=label;btn.setAttribute("aria-label",label+" "+item.name);btn.onclick=()=>{const found=cart.find(x=>x.name===item.name);if(!found)return;found.qty+=delta;if(found.qty<1)cart=cart.filter(x=>x.name!==item.name);save();updateCart()};controls.append(btn)});row.append(title,price,controls);host.append(row)});
+ const checkout=$("checkoutOpen");if(checkout)checkout.disabled=!cart.length;
 }
 function render(){
  const q=search.value.trim().toLocaleLowerCase("uz"),cat=category.value;
@@ -211,11 +216,9 @@ function render(){
  if(!list.length){const p=document.createElement("p");p.className="catalog-empty";p.textContent="Mahsulot topilmadi.";grid.append(p);return}
  list.forEach(p=>{const card=document.createElement("article");card.className="product-card";const detailUrl="product.html?id="+products.indexOf(p);const imgLink=document.createElement("a");imgLink.href=detailUrl;imgLink.className="product-detail-link";const img=document.createElement("img");img.src=p.image;img.alt=p.name;img.loading="lazy";img.onerror=()=>{img.onerror=null;img.src="https://placehold.co/600x400/111d31/00eaff?text=Product"};imgLink.append(img);const info=document.createElement("div");info.className="product-info";const catEl=document.createElement("span");catEl.className="product-category";catEl.textContent=p.category;const title=document.createElement("h3");const titleLink=document.createElement("a");titleLink.href=detailUrl;titleLink.className="product-detail-link";titleLink.textContent=p.name;title.append(titleLink);const price=document.createElement("p");price.textContent=money(priceOf(p));const actions=document.createElement("div");actions.className="catalog-actions";const fav=document.createElement("button");fav.type="button";fav.className="favorite-button";const sync=()=>{fav.textContent=favorites.has(p.name)?"♥ Sevimlilarda":"♡ Sevimliga";fav.classList.toggle("is-favorite",favorites.has(p.name))};sync();fav.onclick=()=>{favorites.has(p.name)?favorites.delete(p.name):favorites.add(p.name);save();render()};const add=document.createElement("button");add.type="button";add.className="add-cart-button";add.textContent="🛒 Savatchaga";add.onclick=()=>addCart(p);const buy=document.createElement("button");buy.type="button";buy.className="buy-btn";buy.textContent="Sotib olish →";buy.onclick=()=>{addCart(p);location.href="checkout.html"};actions.append(fav,add);const details=document.createElement("a");details.href=detailUrl;details.className="detail-card-link";details.textContent="Mahsulot haqida ↗";info.append(catEl,title,price,actions,details,buy);card.append(imgLink,info);grid.append(card)});
 }
-function addCart(p){const item=cart.find(x=>x.name===p.name);if(item)item.qty++;else cart.push({name:p.name,price:priceOf(p),qty:1});save();updateCart();$("shopStatus").textContent=p.name+" savatchaga qo‘shildi."}
+function addCart(p){const item=cart.find(x=>x.name===p.name);if(item)item.qty++;else cart.push({name:p.name,price:priceOf(p),qty:1,image:p.image,category:p.category});save();updateCart();$("shopStatus").textContent=p.name+" savatchaga qo‘shildi."}
 search.addEventListener("input",render);category.addEventListener("change",render);sort.addEventListener("change",render);
 $("favoritesToggle").addEventListener("click",()=>{onlyFavorites=!onlyFavorites;$("favoritesToggle").textContent=onlyFavorites?"♥ Barcha mahsulotlar":"♡ Sevimlilar";render()});
-$("clearCart").addEventListener("click",()=>{cart=[];save();updateCart()});
-$("checkoutOpen").addEventListener("click",()=>{if(cart.length)location.href="checkout.html"});
-$("topCartButton").addEventListener("click",e=>{e.preventDefault();$("cart").scrollIntoView({behavior:"smooth"})});
+
 const params=new URLSearchParams(location.search);if(params.has("category"))category.value=params.get("category");render();updateCart();
 })();
