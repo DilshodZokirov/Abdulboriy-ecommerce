@@ -1285,4 +1285,21 @@ body[data-theme="light"] .look-item-info .look-store-name { color: #64748b; }
 .admin-footer-link{display:inline-block;margin-left:12px;color:#00eaff;text-decoration:none;font-weight:700}
 @media(max-width:700px){.showcase3d{padding:48px 4%}.carousel3d-wrap{height:365px}.carousel3d{width:205px;height:300px}.carousel3d-card{transform:rotateY(calc(var(--i)*72deg)) translateZ(255px)}.carousel3d-card img{height:135px}.carousel3d-arrow.prev{left:2px}.carousel3d-arrow.next{right:2px}}
 @media(prefers-reduced-motion:reduce){.carousel3d{transition:none}}
+/* Polished showcase: closer to the premium 3D reference */
+.showcase3d{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#164567 0%,#0c192b 43%,#080d19 78%);padding-top:78px;padding-bottom:66px}
+.showcase3d:before,.showcase3d:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.showcase3d:before{width:250px;height:250px;left:-100px;top:80px;background:#00d9ed12;box-shadow:0 0 100px #00d9ed14}
+.showcase3d:after{width:300px;height:300px;right:-120px;bottom:0;background:#7c5cff12;box-shadow:0 0 100px #7c5cff18}
+.showcase3d-heading h2{letter-spacing:-1.4px;text-shadow:0 5px 28px #00d9ed20}
+.showcase3d-heading p{font-size:15px;margin-top:8px}
+.carousel3d-wrap{height:415px}
+.carousel3d{filter:drop-shadow(0 24px 28px #0005)}
+.carousel3d-card{border-color:#5b839955;background:linear-gradient(145deg,#203750f2,#0b1729f7 72%);box-shadow:0 24px 65px #0008,inset 0 1px #ffffff20,inset 0 -1px #00eaff12;backdrop-filter:blur(14px)}
+.carousel3d-card img{border:1px solid #ffffff14;box-shadow:0 8px 22px #0003}
+.carousel3d-card h3{letter-spacing:-.3px}
+.carousel3d-card a{box-shadow:0 5px 18px #00d9ed24;transition:transform .2s,box-shadow .2s}
+.carousel3d-card a:hover{transform:translateY(-2px);box-shadow:0 8px 24px #00d9ed45}
+.carousel3d-arrow{width:48px;height:48px;background:#10243ad9;backdrop-filter:blur(8px)}
+.carousel3d-dots button{transition:width .2s,background .2s}
+@media(max-width:700px){.carousel3d-wrap{height:380px}.showcase3d-heading h2{font-size:29px}}
 
