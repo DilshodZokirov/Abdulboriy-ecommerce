@@ -1507,3 +1507,46 @@ body[data-theme="light"] .look-item-info .look-store-name { color: #64748b; }
 @media(prefers-reduced-motion:reduce){
     .products-grid .product-card img{animation:none;transform:none}
 }
+
+
+/* Header cart link: visible, polished and consistent with the Next Shop AI theme */
+.header-actions .top-cart-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 15px;
+    border: 1px solid rgba(0, 225, 245, .38);
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(0, 207, 231, .16), rgba(10, 35, 57, .88));
+    color: #eafaff;
+    text-decoration: none;
+    font-weight: 750;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 5px 18px rgba(0, 214, 240, .07);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.header-actions .top-cart-link:hover {
+    transform: translateY(-2px);
+    border-color: #00e5f5;
+    background: linear-gradient(135deg, rgba(0, 225, 245, .28), rgba(10, 35, 57, .96));
+    box-shadow: 0 8px 24px rgba(0, 214, 240, .16);
+}
+.header-actions .top-cart-link b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00cfe5, #48f3fa);
+    color: #062033;
+    font-size: 12px;
+    line-height: 1;
+}
+@media (max-width: 650px) {
+    .header-actions .top-cart-link { min-height: 38px; padding: 0 10px; gap: 6px; font-size: 13px; }
+    .header-actions .top-cart-link b { min-width: 21px; height: 21px; }
+}
