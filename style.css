@@ -1712,3 +1712,48 @@ body[data-theme="light"] .products-section:not(.catalog-section) .product-tools{
     border-color:rgba(100,116,139,.2);
     box-shadow:0 12px 30px rgba(15,23,42,.07);
 }
+
+
+/* LIGHT MODE: 3D showcase and CSS3D carousel cards */
+body[data-theme="light"] .showcase3d {
+    background:
+        radial-gradient(ellipse at 50% 42%, #d7f3fb 0%, #edf6fc 45%, #f4f7fb 82%);
+    border-top-color: #d7e7f0;
+    border-bottom-color: #d7e7f0;
+}
+body[data-theme="light"] .showcase3d-heading h2 {
+    color: #172033;
+    text-shadow: none;
+}
+body[data-theme="light"] .showcase3d-heading p,
+body[data-theme="light"] .carousel3d-note {
+    color: #52657b;
+}
+body[data-theme="light"] .three-active-product h3 {
+    color: #172033;
+}
+body[data-theme="light"] .three-active-product p {
+    color: #475569;
+}
+body[data-theme="light"] .ns3d-card {
+    color: #172033;
+    background: linear-gradient(150deg, #ffffff, #eaf2f9 78%);
+    border-color: #9bd9e6;
+    box-shadow: 0 18px 48px #1e293b20, 0 0 24px #00a9c51a;
+}
+body[data-theme="light"] .ns3d-card .ns3d-image {
+    background: radial-gradient(ellipse, #ffffff, #e5eef7 78%);
+}
+body[data-theme="light"] .ns3d-card .ns3d-category {
+    color: #087f9b;
+}
+body[data-theme="light"] .ns3d-card .ns3d-price {
+    color: #334155;
+}
+body[data-theme="light"] .ns3d-card.ns3d-active {
+    border-color: #0891b2;
+    box-shadow: 0 22px 55px #1e293b26, 0 0 30px #0891b21f;
+}
+body[data-theme="light"] .ns3d-card .ns3d-fallback {
+    background: linear-gradient(140deg, #ffffff, #eaf2f9);
+}
