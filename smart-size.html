@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Size AI — Next Shop AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.smart-page{min-height:calc(100vh - 80px);padding:64px 20px 90px;background:radial-gradient(ellipse at 12% 15%,rgba(0,234,255,.10),transparent 35%),radial-gradient(ellipse at 90% 80%,rgba(0,112,255,.10),transparent 35%)}
+.smart-card{max-width:920px;margin:0 auto;padding:clamp(24px,5vw,52px);border:1px solid rgba(0,234,255,.35);border-radius:28px;background:rgba(15,28,47,.84);box-shadow:0 24px 80px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(18px)}
+.smart-eyebrow{display:inline-flex;padding:8px 12px;border-radius:999px;color:#00eaff;background:rgba(0,234,255,.09);border:1px solid rgba(0,234,255,.22);font-size:12px;font-weight:800;letter-spacing:2px}
+.smart-card h1{font-size:clamp(30px,4vw,46px);margin:18px 0 12px;line-height:1.12}
+.smart-lead{color:#aab8ca;line-height:1.75;margin-bottom:30px;max-width:650px}
+.smart-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.smart-field{display:flex;flex-direction:column;gap:9px;color:#dce7f5;font-size:14px;font-weight:600}
+.smart-field input,.smart-field select{width:100%;min-width:0;padding:15px 16px;border:1px solid #2c4058;border-radius:13px;background:#0b1728;color:#f4f8ff;outline:none;transition:border-color .2s,box-shadow .2s}
+.smart-field input:focus,.smart-field select:focus{border-color:#00dff5;box-shadow:0 0 0 3px rgba(0,223,245,.13)}
+.smart-field select option{background:#0b1728;color:#f4f8ff}
+.smart-field.full{grid-column:1/-1}
+.smart-submit{grid-column:1/-1;border:0;border-radius:14px;padding:16px 20px;background:linear-gradient(100deg,#00c8e5,#42f3f4);color:#061421;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(0,220,245,.15);transition:transform .2s,filter .2s}
+.smart-submit:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.smart-result{display:none;margin-top:24px;padding:22px;border:1px solid rgba(0,234,255,.35);border-radius:16px;background:rgba(0,234,255,.07);line-height:1.7}
+.smart-result.show{display:block}.smart-result h2{color:#00eaff;margin-bottom:6px}
+.smart-back{display:inline-flex;margin-top:24px;color:#83eff8;text-decoration:none;font-weight:700}.smart-back:hover{color:white}
+body[data-theme="light"] .smart-card{background:rgba(255,255,255,.9);color:#102033;border-color:rgba(0,150,175,.3)}
+body[data-theme="light"] .smart-lead{color:#5d6b7d}
+body[data-theme="light"] .smart-field{color:#24354a}
+body[data-theme="light"] .smart-field input,body[data-theme="light"] .smart-field select{background:#f4f8fc;color:#102033;border-color:#cbd8e5}
+body[data-theme="light"] .smart-field select option{background:#fff;color:#102033}
+@media(max-width:620px){.smart-page{padding:32px 14px 60px}.smart-form{grid-template-columns:1fr;gap:16px}.smart-field.full,.smart-submit{grid-column:auto}.smart-card{border-radius:20px}}
+</style>
+</head>
+<body>
+<header class="header">
+<a href="index.html#home" class="logo">NEXT<span>SHOP AI</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Menyuni ochish" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="primaryNav">
+<a href="index.html#home">Bosh sahifa</a><a href="products.html">Mahsulotlar</a><a href="products.html?category=latest-clothes">Yangi kiyimlar</a><a href="smart-size.html" aria-current="page">Smart Size</a><a href="index.html#lookBuilder">AI Look Builder</a><a href="index.html#about">Biz haqimizda</a><a href="admin.html">Admin panel</a>
+</nav>
+<div class="header-actions">
+<a class="top-cart-link" href="cart.html" aria-label="Savatchani ochish">🛒 <span>Savatcha</span> <b id="headerCartCount">0</b></a>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Rejimni almashtirish">☀️</button>
+<label class="language-control" for="languageSelect"><span class="language-icon" aria-hidden="true">🌐</span><select id="languageSelect" aria-label="Tilni tanlang"><option value="uz">UZ</option><option value="ru">RU</option></select></label>
+<div class="auth-entry" id="authEntry"></div>
+</div>
+</header>
+<main class="smart-page">
+<section class="smart-card">
+<span class="smart-eyebrow">SMART SIZE AI</span>
+<h1>O‘zingizga mos razmerni toping</h1>
+<p class="smart-lead">O‘lchamlaringizni kiriting va tanlangan brend uchun mos kiyim razmerini aniqlang. Natija tavsiyaviy bo‘lib, xarid qilishdan oldin sotuvchining o‘lcham jadvalini ham tekshiring.</p>
+<form id="sizeForm" class="smart-form">
+<label class="smart-field">Bo‘yingiz (cm)<input type="number" id="height" min="100" max="230" placeholder="170" required></label>
+<label class="smart-field">Vazningiz (kg)<input type="number" id="weight" min="20" max="250" placeholder="65" required></label>
+<label class="smart-field">Ko‘krak aylanasi (cm)<input type="number" id="chest" min="40" max="180" placeholder="92" required></label>
+<label class="smart-field">Bel aylanasi (cm)<input type="number" id="waist" min="40" max="180" placeholder="78" required></label>
+<label class="smart-field">Brendni tanlang<select id="brand"><option>Nike</option><option>Adidas</option><option>Zara</option><option>H&amp;M</option><option>Universal</option></select></label>
+<label class="smart-field">Kiyim turi<select id="clothingType"><option value="top">Futbolka / Kofta</option><option value="bottom">Shim</option></select></label>
+<button class="smart-submit" type="submit">✨ Razmerni aniqlash</button>
+</form>
+<div id="sizeResult" class="smart-result" role="status" aria-live="polite"></div>
+<a class="smart-back" href="index.html">← Bosh sahifaga qaytish</a>
+</section>
+</main>
+<script>
+const sizeCharts = {
+Nike:{top:[{size:"S",min:86,max:94},{size:"M",min:94,max:102},{size:"L",min:102,max:110},{size:"XL",min:110,max:118}],bottom:[{size:"S",min:71,max:79},{size:"M",min:79,max:87},{size:"L",min:87,max:95},{size:"XL",min:95,max:103}]},
+Adidas:{top:[{size:"S",min:88,max:96},{size:"M",min:96,max:104},{size:"L",min:104,max:112},{size:"XL",min:112,max:120}],bottom:[{size:"S",min:72,max:80},{size:"M",min:80,max:88},{size:"L",min:88,max:96},{size:"XL",min:96,max:104}]},
+Zara:{top:[{size:"S",min:84,max:92},{size:"M",min:92,max:100},{size:"L",min:100,max:108},{size:"XL",min:108,max:116}],bottom:[{size:"S",min:68,max:76},{size:"M",min:76,max:84},{size:"L",min:84,max:92},{size:"XL",min:92,max:100}]},
+"H&M":{top:[{size:"S",min:86,max:94},{size:"M",min:94,max:102},{size:"L",min:102,max:110},{size:"XL",min:110,max:118}],bottom:[{size:"S",min:70,max:78},{size:"M",min:78,max:86},{size:"L",min:86,max:94},{size:"XL",min:94,max:102}]},
+Universal:{top:[{size:"S",min:86,max:94},{size:"M",min:94,max:102},{size:"L",min:102,max:110},{size:"XL",min:110,max:118}],bottom:[{size:"S",min:70,max:78},{size:"M",min:78,max:86},{size:"L",min:86,max:94},{size:"XL",min:94,max:102}]}
+};
+document.getElementById("sizeForm").addEventListener("submit",function(e){
+e.preventDefault();
+const height=Number(document.getElementById("height").value),weight=Number(document.getElementById("weight").value),chest=Number(document.getElementById("chest").value),waist=Number(document.getElementById("waist").value),brand=document.getElementById("brand").value,type=document.getElementById("clothingType").value,result=document.getElementById("sizeResult");
+if(height<100||height>230||weight<20||weight>250||chest<40||chest>180||waist<40||waist>180){result.innerHTML="<h2>Ma’lumotlarni tekshiring</h2><p>Bo‘y, vazn va aylanalarni ko‘rsatilgan oraliqda kiriting.</p>";result.classList.add("show");return;}
+const chart=sizeCharts[brand][type],measurement=type==="top"?chest:waist;
+let best=chart[0],diff=Infinity;
+chart.forEach(item=>{const d=measurement<item.min?item.min-measurement:measurement>item.max?measurement-item.max:0;if(d<diff){diff=d;best=item;}});
+if(measurement<chart[0].min||measurement>chart[chart.length-1].max){result.innerHTML="<h2>Qo‘shimcha tekshiruv kerak</h2><p>Kiritilgan o‘lcham S–XL namunaviy oralig‘idan tashqarida. Sotuvchining to‘liq jadvalini tekshiring.</p>";}
+else{result.innerHTML="<h2>Tavsiya etilgan razmer: "+best.size+"</h2><p>"+brand+" • "+(type==="top"?"Futbolka / Kofta":"Shim")+"</p><p>Bo‘y: "+height+" cm · Vazn: "+weight+" kg</p><p>Tanlangan o‘lcham: "+measurement+" cm (jadval: "+best.min+"–"+best.max+" cm)</p>";}
+result.classList.add("show");
+});
+const themeToggle=document.getElementById("themeToggle");
+function applyTheme(theme){const t=theme==="light"?"light":"dark";document.body.dataset.theme=t;themeToggle.textContent=t==="dark"?"☀️":"🌙";localStorage.setItem("nextshop-theme",t);}
+applyTheme(localStorage.getItem("nextshop-theme")||"dark");
+themeToggle.addEventListener("click",()=>applyTheme(document.body.dataset.theme==="dark"?"light":"dark"));
+try{const cart=JSON.parse(localStorage.getItem("nextshop_cart")||"[]");document.getElementById("headerCartCount").textContent=Array.isArray(cart)?cart.reduce((n,p)=>n+Number(p.qty||1),0):0;}catch(e){}
+const menuToggle=document.getElementById("menuToggle"),nav=document.getElementById("primaryNav");
+menuToggle.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menuToggle.setAttribute("aria-expanded",String(open));});
+</script>
+<script src="auth.js"></script>
+<script src="winter-effects.js"></script>
+</body>
+</html>
