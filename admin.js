@@ -1,4 +1,37 @@
 (() => {
+ const ADMIN_PASSWORD = 'aaaa1111';
+ const ADMIN_SESSION_KEY = 'nextshop-admin-session';
+ const loginScreen = document.getElementById('adminLoginScreen');
+ const adminShell = document.getElementById('adminShell');
+ const loginForm = document.getElementById('adminLoginForm');
+ const passwordInput = document.getElementById('adminPassword');
+ const loginError = document.getElementById('adminLoginError');
+ const showAdmin = () => {
+  const authenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+  loginScreen.hidden = authenticated;
+  adminShell.hidden = !authenticated;
+ };
+ document.getElementById('toggleAdminPassword').addEventListener('click', () => {
+  passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+ });
+ loginForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (passwordInput.value === ADMIN_PASSWORD) {
+   sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+   loginError.textContent = '';
+   passwordInput.value = '';
+   showAdmin();
+  } else {
+   loginError.textContent = 'Parol noto‘g‘ri. Qaytadan urinib ko‘ring.';
+   passwordInput.select();
+  }
+ });
+ document.getElementById('adminLogout').addEventListener('click', () => {
+  sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  showAdmin();
+ });
+ showAdmin();
+
  const moneyCount=(value)=>Number.isFinite(value)?value.toLocaleString('uz-UZ'):'0';
  const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}};
  const users=read('nextshop-users',[]);
