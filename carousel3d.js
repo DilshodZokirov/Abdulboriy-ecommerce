@@ -14,18 +14,18 @@ else {
  style.textContent=`
  .css3d-stage{position:absolute!important;inset:0;width:100%;height:100%;overflow:hidden}
  .css3d-stage>div{width:100%;height:100%}
- .ns3d-card{width:320px;height:440px;border-radius:18px;overflow:hidden;box-sizing:border-box;position:relative;background:linear-gradient(150deg,#142b43,#07111f 78%);border:1px solid #00dff588;box-shadow:0 18px 48px #0009,0 0 24px #00dff51b;color:#f7fbff;font-family:Arial,sans-serif;backface-visibility:hidden}
+ .ns3d-card{width:390px;height:520px;border-radius:18px;overflow:hidden;box-sizing:border-box;position:relative;background:linear-gradient(150deg,#142b43,#07111f 78%);border:1px solid #00dff588;box-shadow:0 18px 48px #0009,0 0 24px #00dff51b;color:#f7fbff;font-family:Arial,sans-serif;backface-visibility:hidden}
  .ns3d-card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;box-shadow:inset 0 0 0 1px #ffffff0c}
- .ns3d-card .ns3d-image{height:285px;width:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#253e54,#101b2a 72%);overflow:hidden}
+ .ns3d-card .ns3d-image{height:345px;width:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#253e54,#101b2a 72%);overflow:hidden}
  .ns3d-card img{width:100%;height:100%;object-fit:contain;display:block}
  .ns3d-card .ns3d-fallback{display:none;align-items:center;justify-content:center;width:100%;height:100%;font-size:65px;background:linear-gradient(140deg,#142b43,#07111f)}
- .ns3d-card .ns3d-info{padding:15px 18px 17px}
+ .ns3d-card .ns3d-info{padding:18px 20px 20px}
  .ns3d-card .ns3d-category{color:#00eaff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
- .ns3d-card .ns3d-name{font-size:20px;line-height:1.25;font-weight:800;min-height:42px;display:flex;align-items:center}
- .ns3d-card .ns3d-price{font-size:16px;font-weight:800;color:#d6e5f2;margin-top:7px}
+ .ns3d-card .ns3d-name{font-size:22px;line-height:1.25;font-weight:800;min-height:42px;display:flex;align-items:center}
+ .ns3d-card .ns3d-price{font-size:18px;font-weight:800;color:#d6e5f2;margin-top:7px}
  .ns3d-card.ns3d-active{border-color:#00eaff;box-shadow:0 22px 65px #000b,0 0 30px #00dff52b}
- .ns3d-stage-ring{position:absolute;left:50%;top:72%;width:min(68%,650px);height:65px;border:1px solid #00eaff77;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 25px #00eaff12}
- @media(max-width:600px){.ns3d-card{width:235px;height:330px}.ns3d-card .ns3d-image{height:215px}.ns3d-card .ns3d-info{padding:10px 12px}.ns3d-card .ns3d-name{font-size:15px;min-height:36px}.ns3d-card .ns3d-price{font-size:13px}}
+ .ns3d-stage-ring{position:absolute;left:50%;top:73%;width:min(78%,880px);height:88px;border:1px solid #00eaff77;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 25px #00eaff12}
+ @media(max-width:600px){.ns3d-card{width:245px;height:365px}.ns3d-card .ns3d-image{height:235px}.ns3d-card .ns3d-info{padding:10px 12px}.ns3d-card .ns3d-name{font-size:15px;min-height:36px}.ns3d-card .ns3d-price{font-size:13px}}
  `;
  document.head.appendChild(style);
  const stage=document.createElement('div');stage.className='css3d-stage';wrap.appendChild(stage);
@@ -60,7 +60,7 @@ else {
    while(offset>count/2)offset-=count;
    while(offset< -count/2)offset+=count;
    const angle=offset*.62;
-   obj.position.set(Math.sin(angle)*390,Math.sin(angle*1.4)*18,Math.cos(angle)*175-30);
+   obj.position.set(Math.sin(angle)*455,Math.sin(angle*1.4)*18,Math.cos(angle)*175-30);
    obj.rotation.set(0,-angle*.68,0);
    const scale=offset===0?1.08:Math.max(.68, .78-Math.abs(offset)*.018);
    obj.scale.setScalar(scale);
@@ -83,7 +83,7 @@ else {
  function endDrag(){if(!dragging)return;dragging=false;if(Math.abs(deltaX)>28)select(active+(deltaX<0?1:-1));paused=false}
  renderer.domElement.addEventListener('pointerup',endDrag);renderer.domElement.addEventListener('pointercancel',endDrag);
  wrap.addEventListener('mouseenter',()=>paused=true);wrap.addEventListener('mouseleave',()=>paused=false);
- function resize(){const w=Math.max(320,wrap.clientWidth),h=Math.max(300,wrap.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.position.z=w<560?1030:w<900?1000:980;camera.updateProjectionMatrix()}
+ function resize(){const w=Math.max(320,wrap.clientWidth),h=Math.max(300,wrap.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.position.z=w<560?1050:w<900?1040:1020;camera.updateProjectionMatrix()}
  const ro=new ResizeObserver(resize);ro.observe(wrap);resize();updatePositions();updateInfo();
  let last=performance.now();
  function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.05);last=now;if(!paused&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){elapsed+=dt;if(elapsed>5.2)select(active+1);group.rotation.y=Math.sin(now*.00025)*.018}renderer.render(scene,camera)}
