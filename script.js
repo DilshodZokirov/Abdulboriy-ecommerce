@@ -200,6 +200,7 @@ const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 
 function showProducts(list) {
+    if (!productsGrid) return;
     productsGrid.innerHTML = "";
 
     if (list.length === 0) {
@@ -264,6 +265,7 @@ function showProducts(list) {
 // QIDIRUV VA FILTRLASH
 
 function filterProducts() {
+    if (!searchInput || !categoryFilter) return;
     const searchText = searchInput.value.toLowerCase().trim();
     const category = categoryFilter.value;
 
@@ -285,12 +287,13 @@ function filterProducts() {
 // Oxirgi qo‘shilgan kiyimlar: kiyimlar ro‘yxatining so‘nggi 6 mahsuloti.
 const latestClothes = products.filter(product => product.category === "Kiyim").slice(-6);
 document.getElementById("latestClothesLink")?.addEventListener("click", () => {
+    if (!categoryFilter) return;
     categoryFilter.value = "latest-clothes";
     filterProducts();
 });
 
-searchInput.addEventListener("input", filterProducts);
-categoryFilter.addEventListener("change", filterProducts);
+searchInput?.addEventListener("input", filterProducts);
+categoryFilter?.addEventListener("change", filterProducts);
 
 // =====================================
 // DO‘KONLARGA O‘TISH
@@ -309,6 +312,7 @@ const wbLink = document.getElementById("wbLink");
 function openStores(product) {
     const search = encodeURIComponent(product.name);
 
+    if (!storeModal || !selectedProductName || !uzumLink || !ozonLink || !wbLink) return;
     selectedProductName.textContent =
         "Tanlangan mahsulot: " + product.name;
 
@@ -325,12 +329,12 @@ function openStores(product) {
 }
 
 function closeStores() {
-    storeModal.style.display = "none";
+    if (storeModal) storeModal.style.display = "none";
 }
 
-closeModal.addEventListener("click", closeStores);
+closeModal?.addEventListener("click", closeStores);
 
-storeModal.addEventListener("click", function (event) {
+storeModal?.addEventListener("click", function (event) {
     if (event.target === storeModal) closeStores();
 });
 
@@ -1142,7 +1146,7 @@ function applyLanguage(language) {
     });
     const select = document.getElementById("languageSelect");
     if (select && select.value !== lang) select.value = lang;
-    localStorage.setItem("nextshop-language",lang);
+    try { localStorage.setItem("nextshop-language",lang); } catch (_) {}
 }
 const languageSelect = document.getElementById("languageSelect");
 function getSavedLanguage() {
