@@ -286,3 +286,39 @@
   .catalog-section > .product-tools .sort-control select { min-width:108px; max-width:125px; }
   .catalog-section > .product-tools .tool-button { padding:0 8px; font-size:11px; }
 }
+
+
+/* Fix: the image-link styling must never affect the product title link.
+   The title anchor was inheriting the large image frame and creating a blank block. */
+.catalog-section .product-info h3 > .product-detail-link,
+.catalog-section .product-info h3 .product-detail-link:first-child {
+  position:static !important;
+  display:inline !important;
+  place-items:initial !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  transform:none !important;
+}
+.catalog-section .product-info h3 > .product-detail-link::before,
+.catalog-section .product-info h3 > .product-detail-link::after {
+  content:none !important;
+  display:none !important;
+}
+.catalog-section .product-info h3 {
+  min-height:0 !important;
+  margin:10px 0 8px !important;
+  line-height:1.4 !important;
+}
+.catalog-section .product-info {
+  gap:0;
+}
