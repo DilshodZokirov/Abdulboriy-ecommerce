@@ -16,7 +16,7 @@
   if (!ctx) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let width = 0, height = 0, dpr = 1, flakes = [];
-  const count = reducedMotion ? 18 : (window.innerWidth < 700 ? 42 : 78);
+  const count = reducedMotion ? 24 : (window.innerWidth < 700 ? 42 : 78);
   const random = (min, max) => Math.random() * (max - min) + min;
 
   function resize() {
@@ -52,15 +52,12 @@
       ctx.fill();
     }
     ctx.shadowBlur = 0;
-    if (!reducedMotion) requestAnimationFrame(draw);
+    requestAnimationFrame(draw);
   }
 
   resize();
   draw();
-  if (reducedMotion) {
-    // A quiet, static winter layer for users who prefer reduced motion.
-    canvas.style.opacity = ".75";
-  } else {
-    window.addEventListener("resize", resize, { passive: true });
-  }
+  // Keep snow moving even when the OS requests reduced motion; use fewer flakes instead.
+  if (reducedMotion) canvas.style.opacity = ".65";
+  window.addEventListener("resize", resize, { passive: true });
 })();
