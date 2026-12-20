@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Next Shop AI</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
 </head>
 <body>
 
@@ -20,6 +21,17 @@
         <a href="#lookBuilder">AI Look Builder</a>
         <a href="#about">Biz haqimizda</a>
     </nav>
+    <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Kunduzgi rejimni yoqish" title="Rejimni almashtirish">☀️</button>
+        <label class="language-control" for="languageSelect">
+            <span class="language-icon" aria-hidden="true">🌐</span>
+            <select id="languageSelect" aria-label="Tilni tanlang">
+                <option value="uz">UZ</option>
+                <option value="ru">RU</option>
+            </select>
+        </label>
+        <div class="auth-entry" id="authEntry"></div>
+    </div>
 </header>
 
 <section class="hero" id="home">
@@ -48,7 +60,26 @@
         </select>
     </div>
 
+    <div class="product-tools" aria-label="Mahsulotlarni boshqarish">
+        <label class="sort-control">Saralash
+            <select id="productSort">
+                <option value="default">Odatiy tartib</option>
+                <option value="price-asc">Narx: arzonidan</option>
+                <option value="price-desc">Narx: qimmatidan</option>
+                <option value="name">Nomi bo‘yicha</option>
+            </select>
+        </label>
+        <button type="button" id="favoritesToggle" class="tool-button" aria-pressed="false">♡ Sevimlilar</button>
+        <button type="button" id="cartToggle" class="tool-button">🛒 Savatcha <span id="cartCount">0</span></button>
+    </div>
+    <p id="shopStatus" class="shop-status" aria-live="polite"></p>
     <div class="products-grid" id="productsGrid"></div>
+    <aside id="cartPanel" class="cart-panel" hidden aria-live="polite">
+        <div class="cart-panel-heading"><h3>Savatchangiz</h3><button type="button" id="closeCart" aria-label="Savatchani yopish">×</button></div>
+        <div id="cartItems"></div>
+        <div class="cart-total-row">Jami: <strong id="cartTotal">0 so‘m</strong></div>
+        <button type="button" id="clearCart" class="tool-button">Savatchani tozalash</button>
+    </aside>
 </section>
 
 <section class="smart-size" id="smartSize">
@@ -210,5 +241,11 @@
 </div>
 
 <script src="script.js"></script>
+<script src="auth.js"></script>
+<script src="enhancements.js"></script>
+<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="Next Shop AI account">
+    <div class="auth-panel" id="authPanel"></div>
+</div>
+
 </body>
 </html>

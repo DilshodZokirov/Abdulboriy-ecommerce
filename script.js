@@ -990,3 +990,118 @@ if (menuToggle && primaryNav) {
         }
     });
 }
+
+
+// Theme preferences: dark mode is the default.
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+    const selected = theme === "light" ? "light" : "dark";
+    document.body.dataset.theme = selected;
+    if (themeToggle) {
+        themeToggle.textContent = selected === "dark" ? "☀️" : "🌙";
+        themeToggle.title = selected === "dark" ? "Kunduzgi rejim" : "Tungi rejim";
+        themeToggle.setAttribute("aria-label", selected === "dark" ? "Kunduzgi rejimni yoqish" : "Tungi rejimni yoqish");
+    }
+    localStorage.setItem("nextshop-theme", selected);
+}
+applyTheme(localStorage.getItem("nextshop-theme") || "dark");
+themeToggle?.addEventListener("click", () => applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
+
+const translations = {
+"Kunduzgi rejimni yoqish":"Включить дневной режим","Tungi rejimni yoqish":"Включить ночной режим","Kunduzgi rejim":"Дневной режим","Tungi rejim":"Ночной режим",
+"Bosh sahifa":"Главная","Mahsulotlar":"Товары","Smart Size":"Подбор размера","Biz haqimizda":"О нас",
+"SMART SHOPPING EXPERIENCE":"УМНЫЕ ПОКУПКИ","Eng yaxshi narxni":"Лучшую цену","biz bilan top!":"найди вместе с нами!",
+"Mahsulotlarni qidir, do‘konlardagi takliflarni ko‘r va o‘zingga mos razmerni aniqlab ol.":"Ищите товары, сравнивайте предложения магазинов и подбирайте свой размер.",
+"Mahsulotlarni ko‘r":"Смотреть товары","OUR PRODUCTS":"НАШИ ТОВАРЫ","Kerakli mahsulotni tanlang":"Выберите нужный товар",
+"Mahsulot qidirish...":"Поиск товаров...","Barcha mahsulotlar":"Все товары","Kiyimlar":"Одежда","Gadjetlar":"Гаджеты",
+"Mahsulot topilmadi.":"Товары не найдены.","Do‘konga o‘tish":"Перейти в магазин","Namuna narxi: ":"Примерная цена: ",
+"SMART SIZE AI":"УМНЫЙ ПОДБОР РАЗМЕРА","O‘zingizga mos razmerni toping":"Найдите свой размер",
+"O‘lchamlaringizni kiriting va brend jadvali asosida mos razmerni aniqlang.":"Введите свои параметры, чтобы подобрать размер по таблице бренда.",
+"Bo‘yingiz (cm)":"Ваш рост (см)","Vazningiz (kg)":"Ваш вес (кг)","Ko‘krak aylanasi (cm)":"Обхват груди (см)",
+"Bel aylanasi (cm)":"Обхват талии (см)","Brendni tanlang":"Выберите бренд","Kiyim turi":"Тип одежды",
+"Futbolka / Kofta":"Футболка / Кофта","Shim":"Брюки","Razmerni aniqlash":"Подобрать размер",
+"AI FASHION ASSISTANT":"ИИ-ПОМОЩНИК ПО СТИЛЮ","Byudjetingizga mos to‘liq obraz yarating!":"Создайте полный образ в рамках своего бюджета!",
+"O‘z obrazingizni yarating":"Создайте свой образ","Istagingizni yozing":"Опишите свои пожелания",
+"500 ming so‘m pulim bor, kuzga sportivniy obraz kerak":"У меня 500 тысяч сумов, нужен спортивный образ на осень",
+"Byudjet, fasl va uslubni matndan aniqlashga harakat qiladi.":"Попробует определить бюджет, сезон и стиль по вашему тексту.",
+"Byudjetingiz (so‘m)":"Ваш бюджет (сум)","Obraz turi":"Стиль образа","Sportivniy":"Спортивный","Klassik":"Классический",
+"Faslni tanlang":"Выберите сезон","Kuz":"Осень","Qish":"Зима","Bahor":"Весна","Yoz":"Лето","OBRAZ YARATISH":"СОЗДАТЬ ОБРАЗ",
+"Sizning obrazingiz":"Ваш образ","Hali obraz yaratilmagan.":"Образ пока не создан.","Byudjetingizni kiriting va boshlang!":"Введите бюджет и начните!",
+"Umumiy narx":"Общая стоимость","Tejalgan pul":"Экономия","WHY NEXT SHOP?":"ПОЧЕМУ NEXT SHOP?",
+"Qulay xarid qilishning yangi usuli":"Новый способ удобных покупок",
+"Next Shop AI orqali mahsulotlarni topish, do‘konlarni tanlash va kiyim razmerini aniqlash mumkin.":"С Next Shop AI можно находить товары, выбирать магазины и подбирать размер одежды.",
+"Barcha huquqlar himoyalangan.":"Все права защищены.","Do‘konni tanlang":"Выберите магазин",
+"Tanlangan mahsulot":"Выбранный товар","Tanlangan mahsulot: ":"Выбранный товар: ","Yopish":"Закрыть",
+"Menyuni ochish":"Открыть меню","Menyuni yopish":"Закрыть меню","Kiyim":"Одежда","Gadjet":"Гаджет",
+"Nike Sport Krossovka":"Спортивные кроссовки Nike","Oq futbolka":"Белая футболка","Qora huddi":"Чёрное худи",
+"Klassik ko‘ylak":"Классическая рубашка","Jinsi shim":"Джинсы","Sport kiyim":"Спортивная одежда",
+"Qishki kurtka":"Зимняя куртка","Ayollar sumkasi":"Женская сумка","Quyosh ko‘zoynagi":"Солнцезащитные очки",
+"Qo‘l soati":"Наручные часы","Oq kepka":"Белая кепка","Krossovka":"Кроссовки","Sport krossovka":"Спортивные кроссовки","Sport xudi":"Спортивное худи","Qora xudi":"Чёрное худи","Oq ko‘ylak":"Белая рубашка","Klassik tufli":"Классические туфли","Klassik oyoq kiyim":"Классическая обувь","Klassik shim":"Классические брюки","Qora shim":"Чёрные брюки","Oddiy jinsi shim":"Повседневные джинсы","Casual krossovka":"Кроссовки в стиле casual","Oq krossovka":"Белые кроссовки","Casual shim":"Брюки в стиле casual","Casual futbolka":"Футболка в стиле casual","Casual xudi":"Худи в стиле casual","Qora futbolka":"Чёрная футболка",
+"Ryukzak":"Рюкзак","Sport shim":"Спортивные брюки","Samsung telefon":"Телефон Samsung","Noutbuk":"Ноутбук",
+"Smart soat":"Смарт-часы","Planshet":"Планшет","Bluetooth kolonka":"Bluetooth-колонка",
+"Gaming klaviatura":"Игровая клавиатура","Kompyuter sichqonchasi":"Компьютерная мышь","Foto kamera":"Фотокамера",
+"Powerbank":"Пауэрбанк","VR ko‘zoynak":"VR-очки","Mikrofon":"Микрофон",
+"Iltimos, barcha o‘lchamlarni to‘g‘ri kiriting.":"Пожалуйста, правильно укажите все параметры.",
+"Qo‘shimcha tekshiruv kerak":"Требуется дополнительная проверка",
+"Kiritilgan o‘lcham namunaviy jadvaldagi S–XL oralig‘idan tashqarida.":"Указанный параметр выходит за пределы примерной таблицы размеров S–XL.",
+"Sotuvchining to‘liq o‘lcham jadvalini tekshiring.":"Проверьте полную таблицу размеров продавца.",
+"Kiritgan o‘lchamingiz shu razmer oralig‘iga mos.":"Ваш параметр соответствует этому диапазону размеров.",
+"Bu eng yaqin razmer. Sotuvchining jadvalini tekshiring.":"Это ближайший размер. Проверьте таблицу продавца.",
+"Smart Size natijasi":"Результат подбора размера","Brend:":"Бренд:","Tavsiya etilgan razmer:":"Рекомендуемый размер:",
+"Bo‘yingiz:":"Ваш рост:","Vazningiz:":"Ваш вес:",
+"Bu namunaviy kalkulyator. Jadval haqiqiy sotuvchi ma'lumotlari va xaridorlar sharhlariga ulanmagan. Xarid qilishdan oldin mahsulotning o‘lcham jadvalini tekshiring.":"Это примерный калькулятор. Таблица не подключена к реальным данным продавцов и отзывам покупателей. Перед покупкой проверьте таблицу размеров товара.",
+"Kuzgi":"Осенний","Qishki":"Зимний","Bahorgi":"Весенний","Yozgi":"Летний",
+"Iltimos, to‘g‘ri byudjet kiriting!":"Пожалуйста, укажите корректный бюджет!",
+"Bu byudjetga to‘liq obraz topilmadi.":"Для этого бюджета не удалось подобрать полный образ.",
+"Byudjetni oshirib qayta urinib ko‘ring.":"Увеличьте бюджет и попробуйте снова.",
+"Boshqa byudjet bilan sinab ko‘ring.":"Попробуйте другой бюджет.",
+"obrazingiz tayyor! Byudjetingizdan oshmadi.":"образ готов! Вы не вышли за рамки бюджета.",
+"Ustki kiyim":"Верхняя одежда","Do‘kon: ":"Магазин: ","↻ Almashtirish":"↻ Заменить","Do‘konlar":"Магазины",
+"Byudjet ichida boshqa mos variant topilmadi.":"В рамках бюджета не найдено других подходящих вариантов.",
+"almashtirildi. Jami narx byudjet ichida.":"заменён. Общая стоимость в пределах бюджета."
+};
+const pairs = Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
+function translateText(source) {
+    let result = source;
+    for (const [uz,ru] of pairs) result = result.split(uz).join(ru);
+    return result;
+}
+const textStates = new WeakMap();
+const attrStates = new WeakMap();
+function applyLanguage(language) {
+    const lang = language === "ru" ? "ru" : "uz";
+    document.documentElement.lang = lang;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+        const current = node.nodeValue;
+        let state = textStates.get(node) || {source:current, rendered:current};
+        if (current !== state.rendered) state.source = current;
+        const next = lang === "ru" ? translateText(state.source) : state.source;
+        state.rendered = next;
+        textStates.set(node,state);
+        if (current !== next) node.nodeValue = next;
+    }
+    document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el => {
+        const state = attrStates.get(el) || {};
+        ["placeholder","aria-label","title"].forEach(attr => {
+            if (!el.hasAttribute(attr)) return;
+            const current = el.getAttribute(attr);
+            const item = state[attr] || {source:current,rendered:current};
+            if (current !== item.rendered) item.source = current;
+            const next = lang === "ru" ? translateText(item.source) : item.source;
+            item.rendered = next;
+            state[attr] = item;
+            if (current !== next) el.setAttribute(attr,next);
+        });
+        attrStates.set(el,state);
+    });
+    const select = document.getElementById("languageSelect");
+    if (select && select.value !== lang) select.value = lang;
+    localStorage.setItem("nextshop-language",lang);
+}
+const languageSelect = document.getElementById("languageSelect");
+applyLanguage(localStorage.getItem("nextshop-language") || "uz");
+languageSelect?.addEventListener("change",e=>applyLanguage(e.target.value));
+new MutationObserver(()=>applyLanguage(localStorage.getItem("nextshop-language") || "uz"))
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
