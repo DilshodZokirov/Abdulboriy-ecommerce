@@ -2,10 +2,10 @@
  const moneyCount=(value)=>Number.isFinite(value)?value.toLocaleString('uz-UZ'):'0';
  const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}};
  const users=read('nextshop-users',[]);
- const cart=read('nextshop-cart',[]);
- const favorites=read('nextshop-favorites',[]);
+ const cart=read('nextshop_cart',[]);
+ const favorites=read('nextshop_favorites',[]);
  const userCount=Array.isArray(users)?users.length:Object.keys(users||{}).length;
- const cartCount=Array.isArray(cart)?cart.reduce((sum,item)=>sum+Number(item.quantity||item.count||1),0):Object.values(cart||{}).reduce((sum,item)=>sum+Number(typeof item==='number'?item:item.quantity||item.count||1),0);
+ const cartCount=Array.isArray(cart)?cart.reduce((sum,item)=>sum+Number(item.qty||item.quantity||item.count||1),0):Object.values(cart||{}).reduce((sum,item)=>sum+Number(typeof item==='number'?item:item.qty||item.quantity||item.count||1),0);
  const favoriteCount=Array.isArray(favorites)?favorites.length:Object.keys(favorites||{}).length;
  document.getElementById('statUsers').textContent=moneyCount(userCount);
  document.getElementById('statCart').textContent=moneyCount(cartCount);
