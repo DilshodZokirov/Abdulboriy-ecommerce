@@ -63,46 +63,6 @@
     <div class="hero-circle">N</div>
 </section>
 
-<section class="products-section" id="products">
-    <div class="section-title">
-        <span>OUR PRODUCTS</span>
-        <h2>Mahsulotlar</h2>
-        <p>Kerakli mahsulotni tanlang</p>
-    </div>
-
-    <div class="filters">
-        <input type="text" id="searchInput" placeholder="Mahsulot qidirish...">
-        <select id="categoryFilter">
-            <option value="all">Barcha mahsulotlar</option>
-            <option value="Kiyim">Kiyimlar</option>
-            <option value="latest-clothes">Yangi kiyimlar</option>
-            <option value="Gadjet">Gadjetlar</option>
-        </select>
-    </div>
-
-    <div class="product-tools" aria-label="Mahsulotlarni boshqarish">
-        <label class="sort-control">Saralash
-            <select id="productSort">
-                <option value="default">Odatiy tartib</option>
-                <option value="price-asc">Narx: arzonidan</option>
-                <option value="price-desc">Narx: qimmatidan</option>
-                <option value="name">Nomi bo‘yicha</option>
-            </select>
-        </label>
-        <button type="button" id="favoritesToggle" class="tool-button" aria-pressed="false">♡ Sevimlilar</button>
-        <button type="button" id="cartToggle" class="tool-button">🛒 Savatcha <span id="cartCount">0</span></button>
-    </div>
-    <p id="shopStatus" class="shop-status" aria-live="polite"></p>
-    <div class="products-grid" id="productsGrid"></div>
-    <aside id="cartPanel" class="cart-panel" hidden aria-live="polite">
-        <div class="cart-panel-heading"><h3>Savatchangiz</h3><button type="button" id="closeCart" aria-label="Savatchani yopish">×</button></div>
-        <div id="cartItems"></div>
-        <div class="cart-total-row">Jami: <strong id="cartTotal">0 so‘m</strong></div>
-        <button type="button" id="clearCart" class="tool-button">Savatchani tozalash</button>
-    </aside>
-</section>
-
-<!-- AI LOOK BUILDER -->
 <section class="look-builder" id="lookBuilder">
     <div class="look-heading">
         <span>AI FASHION ASSISTANT</span>
