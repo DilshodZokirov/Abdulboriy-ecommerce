@@ -1464,3 +1464,37 @@ body[data-theme="light"] .look-item-info .look-store-name { color: #64748b; }
     .product-card,.product-card img,.buy-btn,.buy-btn:before,.favorite-button,.add-cart-button{transition:none}
     .product-card:hover,.product-card:hover img,.buy-btn:hover,.favorite-button:hover,.add-cart-button:hover{transform:none}
 }
+
+
+/* PRODUCT IMAGE SPOTLIGHT: make product photos stand out */
+.products-grid .product-card{overflow:hidden}
+.products-grid .product-card img{
+    position:relative;
+    z-index:1;
+    object-fit:contain;
+    padding:14px;
+    background:
+      radial-gradient(ellipse at 50% 42%,rgba(0,234,255,.17) 0%,rgba(40,108,153,.10) 30%,rgba(7,18,33,.025) 72%),
+      linear-gradient(180deg,rgba(255,255,255,.035),rgba(3,12,24,.015));
+    border-bottom:1px solid rgba(0,234,255,.13);
+    filter:drop-shadow(0 9px 14px rgba(0,0,0,.28)) saturate(1.08) contrast(1.025);
+    transform:translateY(0) scale(.97);
+    animation:productPhotoFloat 4.8s ease-in-out infinite;
+    transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .42s ease,background .42s ease;
+}
+.products-grid .product-card:nth-child(3n + 2) img{animation-delay:-1.6s}
+.products-grid .product-card:nth-child(3n) img{animation-delay:-3.2s}
+.products-grid .product-card:hover img{
+    transform:translateY(-7px) scale(1.055);
+    filter:drop-shadow(0 15px 22px rgba(0,0,0,.34)) drop-shadow(0 0 12px rgba(0,234,255,.20)) saturate(1.18) contrast(1.04);
+    background:
+      radial-gradient(ellipse at 50% 42%,rgba(0,234,255,.24) 0%,rgba(40,108,153,.13) 34%,rgba(7,18,33,.02) 72%),
+      linear-gradient(180deg,rgba(255,255,255,.045),rgba(3,12,24,.015));
+}
+@keyframes productPhotoFloat{
+    0%,100%{transform:translateY(0) scale(.97)}
+    50%{transform:translateY(-4px) scale(.99)}
+}
+@media(prefers-reduced-motion:reduce){
+    .products-grid .product-card img{animation:none;transform:none}
+}
