@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahsulotlar — Next Shop AI</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="products-page.css">
+</head><body>
+<header class="header product-page-header">
+<a href="index.html" class="logo">NEXT<span>SHOP AI</span></a>
+<nav><a href="index.html">Bosh sahifa</a><a class="active" href="products.html">Mahsulotlar</a><a href="products.html?category=latest-clothes">Yangi kiyimlar</a><a href="index.html#smartSize">Smart Size</a><a href="index.html#lookBuilder">AI Look Builder</a></nav>
+<div class="header-actions"><a class="top-cart-link" href="#cart" id="topCartButton">🛒 <span>Savatcha</span> <b id="cartCountTop">0</b></a><a class="main-btn small-main-btn" href="#catalog">Xarid qilish ↓</a></div>
+</header>
+<main class="catalog-page">
+<section class="catalog-hero"><span class="tag">NEXT SHOP • ONLINE CATALOG</span><h1>Mahsulotlar <span>kolleksiyasi</span></h1><p>O‘zingizga mos mahsulotni toping, savatchaga qo‘shing va buyurtma bering.</p>
+<div class="catalog-hero-pills"><span>✦ 30 ta mahsulot</span><span>◇ Tezkor qidiruv</span><span>🛒 Qulay savatcha</span></div></section>
+<section class="products-section catalog-section" id="catalog">
+<div class="section-title"><span>SHOP ALL</span><h2>Barcha mahsulotlar</h2><p>Mahsulotni tanlang va xaridni boshlang</p></div>
+<div class="filters"><input type="search" id="productSearch" placeholder="Mahsulot qidirish..." aria-label="Mahsulot qidirish">
+<select id="productCategory" aria-label="Kategoriya"><option value="all">Barcha mahsulotlar</option><option value="Kiyim">Kiyimlar</option><option value="latest-clothes">Yangi kiyimlar</option><option value="Gadjet">Gadjetlar</option></select></div>
+<div class="product-tools"><label class="sort-control">Saralash <select id="productSort"><option value="default">Odatiy tartib</option><option value="price-asc">Arzonidan</option><option value="price-desc">Qimmatidan</option><option value="name">Nomi bo‘yicha</option></select></label><button type="button" id="favoritesToggle" class="tool-button">♡ Sevimlilar</button><span class="catalog-result-count" id="resultCount">30 ta mahsulot</span></div>
+<p id="shopStatus" class="shop-status" aria-live="polite"></p><div class="products-grid" id="productsGrid"></div>
+</section>
+<section class="checkout-layout" id="cart">
+<aside class="cart-panel catalog-cart-panel"><div class="cart-panel-heading"><div><span class="eyebrow">YOUR BAG</span><h2>Savatchangiz</h2></div><span class="cart-bubble" id="cartCount">0</span></div><div id="cartItems"><p class="cart-empty">Savatcha hozircha bo‘sh.</p></div><div class="cart-total-row"><span>Jami summa</span><strong id="cartTotal">0 so‘m</strong></div><button type="button" class="buy-btn checkout-open" id="checkoutOpen">Buyurtma berish →</button><button type="button" id="clearCart" class="tool-button clear-cart-button">Savatchani tozalash</button><p class="checkout-note">Buyurtma ma’lumotlari ushbu brauzerda saqlanadi.</p></aside>
+<form class="checkout-form" id="checkoutForm"><span class="eyebrow">SECURE CHECKOUT • DEMO</span><h2>Buyurtmani rasmiylashtirish</h2><p>Yetkazib berish uchun ma’lumotlaringizni kiriting.</p><label for="customerName">Ism va familiya</label><input id="customerName" name="name" required minlength="2" placeholder="Ismingiz"><label for="customerPhone">Telefon raqam</label><input id="customerPhone" name="phone" required type="tel" placeholder="+998 90 123 45 67"><label for="customerAddress">Yetkazib berish manzili</label><textarea id="customerAddress" name="address" required rows="3" placeholder="Shahar, ko‘cha, uy"></textarea><button class="buy-btn" type="submit">Buyurtmani tasdiqlash ✓</button><p id="checkoutMessage" class="shop-status" aria-live="polite"></p></form>
+</section></main><footer><h2>NEXT<span>SHOP AI</span></h2><p>© 2026 Next Shop AI</p></footer><script src="products-page.js"></script></body></html>
