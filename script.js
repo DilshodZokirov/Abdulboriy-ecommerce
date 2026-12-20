@@ -211,6 +211,11 @@ function showProducts(list) {
         const card = document.createElement("div");
         card.className = "product-card";
 
+        const detailUrl = "product.html?id=" + products.indexOf(product);
+        const imgLink = document.createElement("a");
+        imgLink.href = detailUrl;
+        imgLink.className = "product-detail-link";
+
         const img = document.createElement("img");
         img.src = product.image;
         img.alt = product.name;
@@ -221,6 +226,8 @@ function showProducts(list) {
             this.src = "https://placehold.co/600x400/111d31/00eaff?text=Product";
         };
 
+        imgLink.appendChild(img);
+
         const info = document.createElement("div");
         info.className = "product-info";
 
@@ -229,7 +236,11 @@ function showProducts(list) {
         category.textContent = product.category;
 
         const name = document.createElement("h3");
-        name.textContent = product.name;
+        const nameLink = document.createElement("a");
+        nameLink.href = detailUrl;
+        nameLink.className = "product-detail-link";
+        nameLink.textContent = product.name;
+        name.appendChild(nameLink);
 
         const price = document.createElement("p");
         price.textContent = "Namuna narxi: " + product.price;
@@ -239,8 +250,13 @@ function showProducts(list) {
         button.textContent = "Do‘konga o‘tish";
         button.addEventListener("click", () => openStores(product));
 
-        info.append(category, name, price, button);
-        card.append(img, info);
+        const details = document.createElement("a");
+        details.href = detailUrl;
+        details.className = "detail-card-link";
+        details.textContent = "Mahsulot haqida ↗";
+
+        info.append(category, name, price, details, button);
+        card.append(imgLink, info);
         productsGrid.appendChild(card);
     });
 }
