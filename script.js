@@ -824,6 +824,21 @@ function generateLook() {
         " obrazingiz tayyor! Byudjetingizdan oshmadi.";
 }
 
+// Bind the button explicitly so the builder works even if inline handlers are restricted.
+document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("lookGenerateButton");
+    if (!button) return;
+    button.addEventListener("click", () => {
+        const message = document.getElementById("lookMessage");
+        try {
+            generateLook();
+        } catch (error) {
+            console.error("AI Look Builder error:", error);
+            if (message) message.textContent = "Obraz yaratishda xatolik yuz berdi. Maydonlarni tekshirib, qayta urinib ko‘ring.";
+        }
+    });
+});
+
 // OBRAZ MAHSULOTLARINI KO‘RSATISH
 
 function renderLook() {
@@ -1020,20 +1035,24 @@ if (menuToggle && primaryNav) {
 }
 
 
-// Theme preferences: dark mode is the default.
+// Theme preferences: reliably toggle the complete page theme.
 const themeToggle = document.getElementById("themeToggle");
 function applyTheme(theme) {
     const selected = theme === "light" ? "light" : "dark";
     document.body.dataset.theme = selected;
+    document.documentElement.dataset.theme = selected;
     if (themeToggle) {
         themeToggle.textContent = selected === "dark" ? "☀️" : "🌙";
         themeToggle.title = selected === "dark" ? "Kunduzgi rejim" : "Tungi rejim";
         themeToggle.setAttribute("aria-label", selected === "dark" ? "Kunduzgi rejimni yoqish" : "Tungi rejimni yoqish");
+        themeToggle.setAttribute("aria-pressed", String(selected === "light"));
     }
-    localStorage.setItem("nextshop-theme", selected);
+    try { localStorage.setItem("nextshop-theme", selected); } catch (_) {}
 }
-applyTheme(localStorage.getItem("nextshop-theme") || "dark");
-themeToggle?.addEventListener("click", () => applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
+applyTheme((() => { try { return localStorage.getItem("nextshop-theme") || "dark"; } catch (_) { return "dark"; } })());
+themeToggle?.addEventListener("click", () => {
+    applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark");
+});
 
 const translations = {
 "Kunduzgi rejimni yoqish":"Включить дневной режим","Tungi rejimni yoqish":"Включить ночной режим","Kunduzgi rejim":"Дневной режим","Tungi rejim":"Ночной режим",
@@ -1129,7 +1148,16 @@ function applyLanguage(language) {
     localStorage.setItem("nextshop-language",lang);
 }
 const languageSelect = document.getElementById("languageSelect");
-applyLanguage(localStorage.getItem("nextshop-language") || "uz");
-languageSelect?.addEventListener("change",e=>applyLanguage(e.target.value));
-new MutationObserver(()=>applyLanguage(localStorage.getItem("nextshop-language") || "uz"))
-    .observe(document.body,{childList:true,subtree:true,characterData:true});
+function getSavedLanguage() {
+    try { return localStorage.getItem("nextshop-language") || "uz"; } catch (_) { return "uz"; }
+}
+applyLanguage(getSavedLanguage());
+languageSelect?.addEventListener("change", event => {
+    applyLanguage(event.target.value);
+});
+// Translate newly inserted content without observing every text edit.
+new MutationObserver(() => {
+    if (languageSelect && languageSelect.value !== getSavedLanguage()) {
+        applyLanguage(getSavedLanguage());
+    }
+}).observe(document.body, { childList: true, subtree: true });
