@@ -2,7 +2,17 @@
 <html lang="uz">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin panel — Next Shop AI</title><link rel="stylesheet" href="admin.css"></head>
 <body>
-<div class="admin-shell">
+<section class="admin-login-screen" id="adminLoginScreen">
+ <form class="admin-login-card" id="adminLoginForm">
+  <a class="login-brand" href="index.html">NEXT<span>SHOP AI</span></a><div class="login-symbol">N</div>
+  <span class="eyebrow">SECURE CONTROL CENTER</span><h1>Admin panelga kirish</h1>
+  <p>Davom etish uchun administrator parolini kiriting.</p>
+  <label for="adminPassword">Admin paroli</label>
+  <div class="admin-password-field"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Parolni kiriting" required><button type="button" id="toggleAdminPassword" aria-label="Parolni ko‘rsatish">◉</button></div>
+  <p class="admin-login-error" id="adminLoginError" role="alert"></p><button class="admin-login-submit" type="submit">Panelga kirish <span>→</span></button><small>Admin panel • Next Shop AI</small>
+ </form>
+</section>
+<div class="admin-shell" id="adminShell" hidden>
  <aside class="sidebar"><a class="brand" href="index.html">NEXT<span>SHOP AI</span></a><p class="side-label">BOSHQARUV</p>
   <button class="side-link active" data-view="dashboard">◈ <span>Umumiy statistika</span></button>
   <button class="side-link" data-view="products">▦ <span>Mahsulotlar</span></button>
@@ -11,7 +21,7 @@
   <div class="side-bottom"><a href="index.html">← Saytga qaytish</a><small>Frontend demo • v1.0</small></div>
  </aside>
  <main class="main">
-  <header class="topbar"><div><span class="eyebrow">NEXT SHOP AI / ADMIN</span><h1 id="pageTitle">Umumiy statistika</h1></div><div class="admin-chip"><i></i> Boshqaruv ko‘rinishi</div></header>
+  <header class="topbar"><div><span class="eyebrow">NEXT SHOP AI / ADMIN</span><h1 id="pageTitle">Umumiy statistika</h1></div><div class="topbar-actions"><div class="admin-chip"><i></i> Boshqaruv ko‘rinishi</div><button type="button" class="admin-logout" id="adminLogout">Chiqish ↗</button></div></header>
   <section class="view active" id="view-dashboard">
    <div class="welcome"><div><span class="eyebrow">BOSHQARUV MARKAZI</span><h2>Salom, administrator 👋</h2><p>Do‘koningiz holatini bir qarashda kuzating.</p></div><div class="orb" aria-hidden="true"><div></div></div></div>
    <div class="stats-grid">
