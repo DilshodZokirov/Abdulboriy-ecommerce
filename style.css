@@ -1108,3 +1108,26 @@ body[data-theme="light"] .language-control select { color: #172033; }
 body[data-theme="light"] .menu-toggle span { background: #0891b2; }
 body[data-theme="light"] .look-buy { background: #e2e8f0; color: #172033; }
 body[data-theme="light"] .look-item-info .look-store-name { color: #64748b; }
+
+
+/* Mahsulot saralash, sevimlilar va savatcha */
+.product-tools{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.sort-control{display:flex;align-items:center;gap:8px;color:#aab8ca;font-size:14px}
+.sort-control select,.tool-button{padding:11px 14px;border:1px solid #2b4664;border-radius:9px;background:#111d31;color:#f4f8ff;font:inherit}
+.tool-button,.favorite-button,.add-cart-button{cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.tool-button:hover,.favorite-button:hover,.add-cart-button:hover{border-color:#00eaff;transform:translateY(-1px)}
+.tool-button.is-active,.favorite-button.is-favorite{color:#ff7ca8;border-color:#ff7ca8}
+.shop-status{text-align:center;color:#00eaff;min-height:20px;margin:0 0 12px}
+.product-extra-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.favorite-button,.add-cart-button{padding:10px 7px;border:1px solid #2b4664;border-radius:8px;background:#14233a;color:#eaf4ff;font-size:13px}
+.add-cart-button{background:#073747;border-color:#087d92}
+.cart-panel{max-width:650px;margin:22px auto;padding:20px;border:1px solid #2b4664;border-radius:14px;background:#0c1425}
+.cart-panel[hidden]{display:none}
+.cart-panel-heading,.cart-item,.cart-total-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cart-panel-heading{margin-bottom:14px}
+.cart-panel-heading button,.cart-item button{border:0;background:transparent;color:#00eaff;font-size:22px;cursor:pointer}
+.cart-item{padding:10px 0;border-bottom:1px solid #263953;font-size:14px}
+.cart-item span{flex:1}
+.cart-total-row{padding:16px 0;font-size:16px}
+.cart-empty{color:#aab8ca;padding:12px 0}
+@media(max-width:520px){.product-tools{align-items:stretch}.sort-control{width:100%;justify-content:space-between}.sort-control select{flex:1;min-width:0}.product-extra-actions{grid-template-columns:1fr}.cart-panel{padding:14px}}
