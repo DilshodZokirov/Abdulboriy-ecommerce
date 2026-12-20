@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Next Shop AI mahsulot tafsilotlari va xarid qilish sahifasi">
+<title>Mahsulot haqida — Next Shop AI</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="products-page.css">
+<link rel="stylesheet" href="product-detail.css">
+</head>
+<body>
+<header class="header product-page-header detail-header">
+<a href="index.html" class="logo">NEXT<span>SHOP AI</span></a>
+<nav><a href="index.html">Bosh sahifa</a><a class="active" href="products.html">Mahsulotlar</a><a href="products.html?category=latest-clothes">Yangi kiyimlar</a></nav>
+<div class="header-actions"><a class="top-cart-link" href="products.html#cart">🛒 <span>Savatcha</span> <b id="detailCartCount">0</b></a><a class="main-btn small-main-btn" href="products.html">← Katalog</a></div>
+</header>
+<main class="detail-page" id="detailContent">
+<div class="detail-breadcrumb"><a href="index.html">Bosh sahifa</a><span>/</span><a href="products.html">Mahsulotlar</a><span>/</span><span>Mahsulot haqida</span></div>
+<section class="product-detail-layout">
+<div class="detail-image-panel"><span class="detail-image-glow"></span><img id="detailImage" src="" alt=""><span class="detail-image-badge">NEXT SHOP SELECT</span></div>
+<div class="detail-info-panel">
+<span class="detail-eyebrow">MAHSULOT TAFSILOTLARI</span>
+<p class="detail-category" id="detailCategory">Kiyim</p>
+<h1 id="detailName">Mahsulot nomi</h1>
+<div class="detail-price" id="detailPrice">0 so‘m</div>
+<div class="detail-divider"></div>
+<h2>Mahsulot haqida</h2>
+<p class="detail-description" id="detailDescription">Mahsulot tavsifi.</p>
+<div id="detailOptions" class="detail-options"></div>
+<label class="detail-qty-label" for="detailQty">Miqdori</label><input id="detailQty" class="detail-qty" type="number" min="1" max="20" value="1">
+<div class="detail-buttons"><button type="button" id="detailAdd" class="detail-add-button">🛒 Savatchaga qo‘shish</button><button type="button" id="detailBuy" class="detail-buy-button">Hozir sotib olish ↗</button></div>
+<p id="detailMessage" class="detail-message" aria-live="polite"></p>
+<div class="detail-benefits"><span>✓ Buyurtma berish oson</span><span>✓ Savatchada saqlanadi</span><span>✓ Mahalliy katalog</span></div>
+</div>
+</section>
+</main>
+<footer><h2>NEXT<span>SHOP AI</span></h2><p>© 2026 Next Shop AI. Barcha huquqlar himoyalangan.</p></footer>
+<script src="product-detail.js"></script>
+</body></html>
