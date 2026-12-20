@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Shop AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#home" class="logo">NEXT<span>SHOP AI</span></a>
+    <nav>
+        <a href="#home">Bosh sahifa</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#smartSize">Smart Size</a>
+        <a href="#lookBuilder">AI Look Builder</a>
+        <a href="#about">Biz haqimizda</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">SMART SHOPPING EXPERIENCE</span>
+        <h1>Eng yaxshi narxni <span>biz bilan top!</span></h1>
+        <p>Mahsulotlarni qidir, do‘konlardagi takliflarni ko‘r va o‘zingga mos razmerni aniqlab ol.</p>
+        <a href="#products" class="main-btn">Mahsulotlarni ko‘r</a>
+    </div>
+    <div class="hero-circle">N</div>
+</section>
+
+<section class="products-section" id="products">
+    <div class="section-title">
+        <span>OUR PRODUCTS</span>
+        <h2>Mahsulotlar</h2>
+        <p>Kerakli mahsulotni tanlang</p>
+    </div>
+
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Mahsulot qidirish...">
+        <select id="categoryFilter">
+            <option value="all">Barcha mahsulotlar</option>
+            <option value="Kiyim">Kiyimlar</option>
+            <option value="Gadjet">Gadjetlar</option>
+        </select>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section class="smart-size" id="smartSize">
+    <div class="size-container">
+        <span class="size-tag">SMART SIZE AI</span>
+        <h2>O‘zingizga mos razmerni toping</h2>
+        <p>O‘lchamlaringizni kiriting va brend jadvali asosida mos razmerni aniqlang.</p>
+
+        <div class="size-form">
+            <div>
+                <label for="height">Bo‘yingiz (cm)</label>
+                <input type="number" id="height" placeholder="170">
+            </div>
+            <div>
+                <label for="weight">Vazningiz (kg)</label>
+                <input type="number" id="weight" placeholder="65">
+            </div>
+            <div>
+                <label for="chest">Ko‘krak aylanasi (cm)</label>
+                <input type="number" id="chest" placeholder="92">
+            </div>
+            <div>
+                <label for="waist">Bel aylanasi (cm)</label>
+                <input type="number" id="waist" placeholder="78">
+            </div>
+            <div class="full">
+                <label for="brand">Brendni tanlang</label>
+                <select id="brand">
+                    <option value="Nike">Nike</option>
+                    <option value="Adidas">Adidas</option>
+                    <option value="Zara">Zara</option>
+                    <option value="H&M">H&M</option>
+                    <option value="Universal">Universal</option>
+                </select>
+            </div>
+            <div class="full">
+                <label for="clothingType">Kiyim turi</label>
+                <select id="clothingType">
+                    <option value="top">Futbolka / Kofta</option>
+                    <option value="bottom">Shim</option>
+                </select>
+            </div>
+            <button type="button" onclick="calculateSize()" class="size-button">
+                Razmerni aniqlash
+            </button>
+        </div>
+
+        <div id="sizeResult" class="size-result" aria-live="polite"></div>
+    </div>
+</section>
+
+<!-- AI LOOK BUILDER -->
+<section class="look-builder" id="lookBuilder">
+    <div class="look-heading">
+        <span>AI FASHION ASSISTANT</span>
+        <h2>AI Look Builder</h2>
+        <p>Byudjetingizga mos to‘liq obraz yarating!</p>
+    </div>
+
+    <div class="look-container">
+        <div class="look-form">
+            <h3>O‘z obrazingizni yarating</h3>
+
+            <label for="lookPrompt">Istagingizni yozing</label>
+            <input
+                type="text"
+                id="lookPrompt"
+                placeholder="500 ming so‘m pulim bor, kuzga sportivniy obraz kerak"
+            >
+            <small class="look-hint">
+                Byudjet, fasl va uslubni matndan aniqlashga harakat qiladi.
+            </small>
+
+            <label for="lookBudget">Byudjetingiz (so‘m)</label>
+            <input type="number" id="lookBudget" value="500000" min="1">
+
+            <label for="lookStyle">Obraz turi</label>
+            <select id="lookStyle">
+                <option value="sport">Sportivniy</option>
+                <option value="classic">Klassik</option>
+                <option value="casual">Casual</option>
+            </select>
+
+            <label for="lookSeason">Faslni tanlang</label>
+            <select id="lookSeason">
+                <option value="autumn">Kuz</option>
+                <option value="winter">Qish</option>
+                <option value="spring">Bahor</option>
+                <option value="summer">Yoz</option>
+            </select>
+
+            <button type="button" onclick="generateLook()" class="look-generate">
+                OBRAZ YARATISH
+            </button>
+        </div>
+
+        <div class="look-result">
+            <div class="look-result-heading">
+                <h3>Sizning obrazingiz</h3>
+                <span>AI GENERATED</span>
+            </div>
+
+            <div id="lookProducts">
+                <div class="look-empty">
+                    <h2>✦</h2>
+                    <p>Hali obraz yaratilmagan.</p>
+                    <small>Byudjetingizni kiriting va boshlang!</small>
+                </div>
+            </div>
+
+            <div class="look-total">
+                <div>
+                    <p>Umumiy narx</p>
+                    <h2 id="lookTotal">0 so‘m</h2>
+                </div>
+                <div>
+                    <p>Tejalgan pul</p>
+                    <h2 id="lookSaved">0 so‘m</h2>
+                </div>
+            </div>
+
+            <p id="lookMessage" class="look-message" aria-live="polite"></p>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <span>WHY NEXT SHOP?</span>
+    <h2>Qulay xarid qilishning yangi usuli</h2>
+    <p>
+        Next Shop AI orqali mahsulotlarni topish, do‘konlarni tanlash
+        va kiyim razmerini aniqlash mumkin.
+    </p>
+</section>
+
+<footer>
+    <h2>NEXT<span>SHOP AI</span></h2>
+    <p>© 2026 Next Shop AI. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<!-- DO‘KON TANLASH OYNASI -->
+<div class="store-modal" id="storeModal">
+    <div class="store-box">
+        <button class="close-btn" id="closeModal" aria-label="Yopish">×</button>
+        <div class="modal-icon">🛍️</div>
+        <h2>Do‘konni tanlang</h2>
+        <p id="selectedProductName">Tanlangan mahsulot</p>
+
+        <a href="#" id="uzumLink" target="_blank" rel="noopener noreferrer" class="store-btn uzum">
+            Uzum Market <span>↗</span>
+        </a>
+        <a href="#" id="ozonLink" target="_blank" rel="noopener noreferrer" class="store-btn ozon">
+            Ozon <span>↗</span>
+        </a>
+        <a href="#" id="wbLink" target="_blank" rel="noopener noreferrer" class="store-btn wb">
+            Wildberries <span>↗</span>
+        </a>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
