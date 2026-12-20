@@ -253,13 +253,22 @@ function filterProducts() {
             product.name.toLowerCase().includes(searchText);
 
         const matchesCategory =
-            category === "all" || product.category === category;
+            category === "all" ||
+            product.category === category ||
+            (category === "latest-clothes" && latestClothes.includes(product));
 
         return matchesName && matchesCategory;
     });
 
     showProducts(filtered);
 }
+
+// Oxirgi qo‘shilgan kiyimlar: kiyimlar ro‘yxatining so‘nggi 6 mahsuloti.
+const latestClothes = products.filter(product => product.category === "Kiyim").slice(-6);
+document.getElementById("latestClothesLink")?.addEventListener("click", () => {
+    categoryFilter.value = "latest-clothes";
+    filterProducts();
+});
 
 searchInput.addEventListener("input", filterProducts);
 categoryFilter.addEventListener("change", filterProducts);
