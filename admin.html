@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin panel — Next Shop AI</title><link rel="stylesheet" href="admin.css"></head>
+<body>
+<div class="admin-shell">
+ <aside class="sidebar"><a class="brand" href="index.html">NEXT<span>SHOP AI</span></a><p class="side-label">BOSHQARUV</p>
+  <button class="side-link active" data-view="dashboard">◈ <span>Umumiy statistika</span></button>
+  <button class="side-link" data-view="products">▦ <span>Mahsulotlar</span></button>
+  <button class="side-link" data-view="orders">▤ <span>Buyurtmalar</span></button>
+  <button class="side-link" data-view="users">♙ <span>Foydalanuvchilar</span></button>
+  <div class="side-bottom"><a href="index.html">← Saytga qaytish</a><small>Frontend demo • v1.0</small></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><span class="eyebrow">NEXT SHOP AI / ADMIN</span><h1 id="pageTitle">Umumiy statistika</h1></div><div class="admin-chip"><i></i> Boshqaruv ko‘rinishi</div></header>
+  <section class="view active" id="view-dashboard">
+   <div class="welcome"><div><span class="eyebrow">BOSHQARUV MARKAZI</span><h2>Salom, administrator 👋</h2><p>Do‘koningiz holatini bir qarashda kuzating.</p></div><div class="orb" aria-hidden="true"><div></div></div></div>
+   <div class="stats-grid">
+    <article class="stat-card"><span>Jami mahsulotlar</span><strong id="statProducts">30</strong><small>Mahsulotlar katalogi</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></article>
+    <article class="stat-card"><span>Ro‘yxatdan o‘tganlar</span><strong id="statUsers">0</strong><small>Ushbu brauzerda saqlangan</small><div class="stat-icon">♙</div></article>
+    <article class="stat-card"><span>Savatchadagi dona</span><strong id="statCart">0</strong><small>Mahalliy savatcha ma’lumoti</small><div class="stat-icon">🛒</div></article>
+    <article class="stat-card"><span>Sevimli tanlovlar</span><strong id="statFavorites">0</strong><small>Saqlangan mahsulotlar</small><div class="stat-icon">♡</div></article>
+   </div>
+   <div class="dashboard-grid">
+    <section class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">VISUAL ANALYTICS</span><h3>3D ko‘rinishdagi haftalik faollik</h3></div><span class="live-pill">DEMO</span></div><div class="chart3d" role="img" aria-label="Dushanbadan yakshanbagacha namunaviy faollik ustunlari"><div class="chart-floor"></div><div class="bar-wrap"><div class="bar3d" style="--h:42%"><i></i></div><small>DU</small></div><div class="bar-wrap"><div class="bar3d" style="--h:65%"><i></i></div><small>SE</small></div><div class="bar-wrap"><div class="bar3d" style="--h:50%"><i></i></div><small>CHO</small></div><div class="bar-wrap"><div class="bar3d" style="--h:82%"><i></i></div><small>PAY</small></div><div class="bar-wrap"><div class="bar3d" style="--h:60%"><i></i></div><small>JU</small></div><div class="bar-wrap"><div class="bar3d" style="--h:94%"><i></i></div><small>SHA</small></div><div class="bar-wrap"><div class="bar3d" style="--h:72%"><i></i></div><small>YA</small></div></div><p class="muted">Ustunlar namuna sifatida ko‘rsatilgan; backend analitikasi ulanmagan.</p></section>
+    <section class="panel"><div class="panel-head"><div><span class="eyebrow">OVERVIEW</span><h3>Katalog holati</h3></div></div><div class="ring-row"><div class="ring"><div><strong id="ringValue">30</strong><small>mahsulot</small></div></div><div class="ring-legend"><p><i class="dot cyan"></i> Kiyimlar <b>24</b></p><p><i class="dot purple"></i> Gadjetlar <b>6</b></p><small>Namunaviy taqsimot</small></div></div></section>
+   </div>
+   <section class="panel quick-panel"><div class="panel-head"><div><span class="eyebrow">TEZKOR AMALLAR</span><h3>Boshqaruv bo‘limlari</h3></div></div><div class="quick-grid"><button data-go="products">＋ Mahsulotlar bo‘limi <span>→</span></button><button data-go="orders">▤ Buyurtmalarni ko‘rish <span>→</span></button><button data-go="users">♙ Foydalanuvchilar <span>→</span></button></div></section>
+  </section>
+  <section class="view" id="view-products"><section class="panel"><div class="panel-head"><div><span class="eyebrow">KATALOG</span><h3>Mahsulotlar ro‘yxati</h3></div><span class="live-pill">KO‘RISH</span></div><p class="muted">Asosiy katalog <code>script.js</code> ichida boshqariladi. Bu panel hozircha ko‘rish rejimida.</p><div class="table-wrap"><table><thead><tr><th>#</th><th>Bo‘lim</th><th>Holat</th></tr></thead><tbody><tr><td>01</td><td>Kiyimlar</td><td><span class="status">Faol</span></td></tr><tr><td>02</td><td>Gadjetlar</td><td><span class="status">Faol</span></td></tr><tr><td>03</td><td>Yangi kiyimlar</td><td><span class="status">Faol</span></td></tr></tbody></table></div></section></section>
+  <section class="view" id="view-orders"><section class="panel empty-panel"><div class="empty-icon">▤</div><h3>Buyurtmalar bo‘limi</h3><p>Buyurtma qabul qilish tizimi hozircha ulanmagan. Bu bo‘lim haqiqiy buyurtma mavjud deb ko‘rsatmaydi.</p></section></section>
+  <section class="view" id="view-users"><section class="panel"><div class="panel-head"><div><span class="eyebrow">LOCAL STORAGE</span><h3>Ushbu brauzerda ro‘yxatdan o‘tgan foydalanuvchilar</h3></div></div><div id="userList" class="user-list"><p class="muted">Ma’lumot yuklanmoqda…</p></div><p class="muted">Boshqa qurilmalar yoki brauzerlardagi hisoblar ko‘rinmaydi.</p></section></section>
+  <footer>Next Shop AI Admin • Statistika mahalliy brauzer ma’lumotlari asosida</footer>
+ </main>
+</div><script src="admin.js"></script></body></html>
