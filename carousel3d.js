@@ -1,3 +1,5 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
 const accentColors=['#00dff5','#7c8cff','#ff8a65','#a78bfa','#55dfb2','#f5c451'];
 const products=(window.NEXT_SHOP_PRODUCTS||[]).map((p,i)=>({
  name:p.name||'Mahsulot',
