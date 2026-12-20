@@ -956,3 +956,37 @@ function openLookStores(product) {
 // =====================================
 
 showProducts(products);
+
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
+const menuToggle = document.getElementById("menuToggle");
+const primaryNav = document.getElementById("primaryNav");
+
+if (menuToggle && primaryNav) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Menyuni ochish" : "Menyuni yopish"
+        );
+        primaryNav.classList.toggle("is-open", !isOpen);
+    });
+
+    primaryNav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Menyuni ochish");
+            primaryNav.classList.remove("is-open");
+        });
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Menyuni ochish");
+            primaryNav.classList.remove("is-open");
+        }
+    });
+}
