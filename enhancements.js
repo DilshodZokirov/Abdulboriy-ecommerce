@@ -97,13 +97,15 @@
     const cards = [...grid.querySelectorAll(".product-card")];
     cards.forEach(card => { card.hidden = onlyFavorites && !favorites.has(cardKey(card)); });
     const visible = cards.filter(card => !card.hidden);
-    visible.sort((a,b) => {
+    const sorted = [...cards].sort((a,b) => {
       if (currentSort === "price-asc") return cardPrice(a) - cardPrice(b);
       if (currentSort === "price-desc") return cardPrice(b) - cardPrice(a);
       if (currentSort === "name") return cardKey(a).localeCompare(cardKey(b), "uz");
       return 0;
     });
-    visible.forEach(card => grid.append(card));
+    sorted.forEach((card, index) => {
+      if (grid.children[index] !== card) grid.insertBefore(card, grid.children[index] || null);
+    });
     if (status && onlyFavorites && visible.length === 0) status.textContent = "Sevimlilar ro‘yxatida mahsulot yo‘q.";
     else if (status && onlyFavorites) status.textContent = "Sevimlilar: " + visible.length + " ta mahsulot.";
     else if (status && status.textContent.startsWith("Sevimlilar:")) status.textContent = "";
