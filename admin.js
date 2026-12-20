@@ -10,6 +10,23 @@
  document.getElementById('statUsers').textContent=moneyCount(userCount);
  document.getElementById('statCart').textContent=moneyCount(cartCount);
  document.getElementById('statFavorites').textContent=moneyCount(favoriteCount);
+ const orders=read('nextshop_orders',[]);
+ const orderTotal=Array.isArray(orders)?orders.reduce((sum,order)=>sum+Number(order.total||0),0):0;
+ const statOrders=document.getElementById('statOrders');if(statOrders)statOrders.textContent=moneyCount(Array.isArray(orders)?orders.length:0);
+ const statRevenue=document.getElementById('statRevenue');if(statRevenue)statRevenue.textContent=moneyCount(orderTotal);
+ const orderBadge=document.getElementById('ordersBadge');if(orderBadge)orderBadge.textContent=(Array.isArray(orders)?orders.length:0)+' TA';
+ const orderBody=document.getElementById('ordersTableBody');
+ if(orderBody){
+  orderBody.replaceChildren();
+  if(!Array.isArray(orders)||!orders.length){const row=document.createElement('tr');const cell=document.createElement('td');cell.colSpan=7;cell.textContent='Hozircha buyurtma yo‘q.';row.append(cell);orderBody.append(row)}
+  else orders.forEach(order=>{
+   const row=document.createElement('tr');
+   const values=[order.id||'—',order.customer||'—',order.phone||'—',(Array.isArray(order.items)?order.items.map(item=>(item.name||'Mahsulot')+' × '+(item.qty||1)).join(', '):'—'),moneyCount(Number(order.total)||0)+' so‘m',order.status||'Yangi',order.createdAt?new Date(order.createdAt).toLocaleString('uz-UZ'):'—'];
+   values.forEach(value=>{const cell=document.createElement('td');cell.textContent=String(value);row.append(cell)});
+   orderBody.append(row);
+  });
+ }
+
  const list=document.getElementById('userList');
  if(Array.isArray(users)&&users.length){list.innerHTML=users.map((user,i)=>'<div class="user-row"><span>'+String(user.name||user.fullName||('Foydalanuvchi '+(i+1))).replace(/[&<>"]/g,'')+'</span><small>'+String(user.email||'Email mavjud emas').replace(/[&<>"]/g,'')+'</small></div>').join('')}else{list.innerHTML='<p class="muted">Hozircha ushbu brauzerda ro‘yxatdan o‘tgan hisob topilmadi.</p>'}
  const titles={dashboard:'Umumiy statistika',products:'Mahsulotlar',orders:'Buyurtmalar',users:'Foydalanuvchilar'};
