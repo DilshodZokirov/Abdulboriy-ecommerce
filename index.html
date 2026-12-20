@@ -18,7 +18,7 @@
         <a href="#home">Bosh sahifa</a>
         <a href="products.html">Mahsulotlar</a>
         <a href="products.html?category=latest-clothes" id="latestClothesLink">Yangi kiyimlar</a>
-        <a href="#smartSize">Smart Size</a>
+        <a href="smart-size.html">Smart Size</a>
         <a href="#lookBuilder">AI Look Builder</a>
         <a href="#about">Biz haqimizda</a>
         <a href="admin.html">Admin panel</a>
@@ -100,55 +100,6 @@
         <div class="cart-total-row">Jami: <strong id="cartTotal">0 so‘m</strong></div>
         <button type="button" id="clearCart" class="tool-button">Savatchani tozalash</button>
     </aside>
-</section>
-
-<section class="smart-size" id="smartSize">
-    <div class="size-container">
-        <span class="size-tag">SMART SIZE AI</span>
-        <h2>O‘zingizga mos razmerni toping</h2>
-        <p>O‘lchamlaringizni kiriting va brend jadvali asosida mos razmerni aniqlang.</p>
-
-        <div class="size-form">
-            <div>
-                <label for="height">Bo‘yingiz (cm)</label>
-                <input type="number" id="height" placeholder="170">
-            </div>
-            <div>
-                <label for="weight">Vazningiz (kg)</label>
-                <input type="number" id="weight" placeholder="65">
-            </div>
-            <div>
-                <label for="chest">Ko‘krak aylanasi (cm)</label>
-                <input type="number" id="chest" placeholder="92">
-            </div>
-            <div>
-                <label for="waist">Bel aylanasi (cm)</label>
-                <input type="number" id="waist" placeholder="78">
-            </div>
-            <div class="full">
-                <label for="brand">Brendni tanlang</label>
-                <select id="brand">
-                    <option value="Nike">Nike</option>
-                    <option value="Adidas">Adidas</option>
-                    <option value="Zara">Zara</option>
-                    <option value="H&M">H&M</option>
-                    <option value="Universal">Universal</option>
-                </select>
-            </div>
-            <div class="full">
-                <label for="clothingType">Kiyim turi</label>
-                <select id="clothingType">
-                    <option value="top">Futbolka / Kofta</option>
-                    <option value="bottom">Shim</option>
-                </select>
-            </div>
-            <button type="button" onclick="calculateSize()" class="size-button">
-                Razmerni aniqlash
-            </button>
-        </div>
-
-        <div id="sizeResult" class="size-result" aria-live="polite"></div>
-    </div>
 </section>
 
 <!-- AI LOOK BUILDER -->
