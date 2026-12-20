@@ -88,8 +88,6 @@
         entry.innerHTML = user
             ? '<button class="profile-trigger" type="button" id="profileTrigger">' + avatar(user.name) + '<span>' + escapeHtml(user.name.split(/\s+/)[0]) + '</span></button>'
             : '<button class="auth-open-btn" type="button" id="authOpen">' + t("account") + '</button>';
-        entry.querySelector("#authOpen")?.addEventListener("click", () => open("login"));
-        entry.querySelector("#profileTrigger")?.addEventListener("click", () => open("profile"));
     }
     function render() {
         const user = getCurrentUser();
