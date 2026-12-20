@@ -25,10 +25,10 @@
     </nav>
     <div class="header-actions">
         <a class="top-cart-link" href="cart.html" aria-label="Savatchani ochish">🛒 <span>Savatcha</span> <b id="headerCartCount">0</b></a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Kunduzgi rejimni yoqish" title="Rejimni almashtirish">☀️</button>
+        <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Kunduzgi rejimni yoqish" title="Rejimni almashtirish">☀️</button>
         <label class="language-control" for="languageSelect">
             <span class="language-icon" aria-hidden="true">🌐</span>
-            <select id="languageSelect" aria-label="Tilni tanlang">
+            <select id="languageSelect" aria-label="Tilni tanlang" onchange="applyLanguage(this.value)">
                 <option value="uz">UZ</option>
                 <option value="ru">RU</option>
             </select>
@@ -102,7 +102,7 @@
                 <option value="summer">Yoz</option>
             </select>
 
-            <button type="button" id="lookGenerateButton" class="look-generate">
+            <button type="button" id="lookGenerateButton" class="look-generate" onclick="generateLook()">
                 OBRAZ YARATISH
             </button>
         </div>
