@@ -735,7 +735,7 @@ function applyLookPrompt() {
 
 // OBRAZ YARATISH
 
-function generateLook() {
+function generateLookInternal() {
     applyLookPrompt();
 
     const budget = Number(
@@ -824,20 +824,16 @@ function generateLook() {
         " obrazingiz tayyor! Byudjetingizdan oshmadi.";
 }
 
-// Bind the button explicitly so the builder works even if inline handlers are restricted.
-document.addEventListener("DOMContentLoaded", () => {
-    const button = document.getElementById("lookGenerateButton");
-    if (!button) return;
-    button.addEventListener("click", () => {
-        const message = document.getElementById("lookMessage");
-        try {
-            generateLook();
-        } catch (error) {
-            console.error("AI Look Builder error:", error);
-            if (message) message.textContent = "Obraz yaratishda xatolik yuz berdi. Maydonlarni tekshirib, qayta urinib ko‘ring.";
-        }
-    });
-});
+// Expose builder function for the button on every browser.
+window.generateLook = function () {
+    const message = document.getElementById("lookMessage");
+    try {
+        return generateLookInternal();
+    } catch (error) {
+        console.error("AI Look Builder error:", error);
+        if (message) message.textContent = "Obraz yaratishda xatolik yuz berdi. Konsoldagi xatolikni tekshiring.";
+    }
+};
 
 // OBRAZ MAHSULOTLARINI KO‘RSATISH
 
@@ -1050,9 +1046,10 @@ function applyTheme(theme) {
     try { localStorage.setItem("nextshop-theme", selected); } catch (_) {}
 }
 applyTheme((() => { try { return localStorage.getItem("nextshop-theme") || "dark"; } catch (_) { return "dark"; } })());
-themeToggle?.addEventListener("click", () => {
+function toggleTheme() {
     applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark");
-});
+}
+window.toggleTheme = toggleTheme;
 
 const translations = {
 "Kunduzgi rejimni yoqish":"Включить дневной режим","Tungi rejimni yoqish":"Включить ночной режим","Kunduzgi rejim":"Дневной режим","Tungi rejim":"Ночной режим",
@@ -1151,13 +1148,8 @@ const languageSelect = document.getElementById("languageSelect");
 function getSavedLanguage() {
     try { return localStorage.getItem("nextshop-language") || "uz"; } catch (_) { return "uz"; }
 }
+window.applyLanguage = applyLanguage;
 applyLanguage(getSavedLanguage());
-languageSelect?.addEventListener("change", event => {
-    applyLanguage(event.target.value);
-});
-// Translate newly inserted content without observing every text edit.
-new MutationObserver(() => {
-    if (languageSelect && languageSelect.value !== getSavedLanguage()) {
-        applyLanguage(getSavedLanguage());
-    }
-}).observe(document.body, { childList: true, subtree: true });
+// Translate content inserted by product/look rendering as well.
+new MutationObserver(() => applyLanguage(getSavedLanguage()))
+    .observe(document.body, { childList: true, subtree: true });
