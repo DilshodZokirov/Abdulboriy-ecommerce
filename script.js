@@ -1008,6 +1008,7 @@ applyTheme(localStorage.getItem("nextshop-theme") || "dark");
 themeToggle?.addEventListener("click", () => applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
 
 const translations = {
+"Kunduzgi rejimni yoqish":"Включить дневной режим","Tungi rejimni yoqish":"Включить ночной режим","Kunduzgi rejim":"Дневной режим","Tungi rejim":"Ночной режим",
 "Bosh sahifa":"Главная","Mahsulotlar":"Товары","Smart Size":"Подбор размера","Biz haqimizda":"О нас",
 "SMART SHOPPING EXPERIENCE":"УМНЫЕ ПОКУПКИ","Eng yaxshi narxni":"Лучшую цену","biz bilan top!":"найди вместе с нами!",
 "Mahsulotlarni qidir, do‘konlardagi takliflarni ko‘r va o‘zingga mos razmerni aniqlab ol.":"Ищите товары, сравнивайте предложения магазинов и подбирайте свой размер.",
@@ -1035,7 +1036,7 @@ const translations = {
 "Nike Sport Krossovka":"Спортивные кроссовки Nike","Oq futbolka":"Белая футболка","Qora huddi":"Чёрное худи",
 "Klassik ko‘ylak":"Классическая рубашка","Jinsi shim":"Джинсы","Sport kiyim":"Спортивная одежда",
 "Qishki kurtka":"Зимняя куртка","Ayollar sumkasi":"Женская сумка","Quyosh ko‘zoynagi":"Солнцезащитные очки",
-"Qo‘l soati":"Наручные часы","Oq kepka":"Белая кепка","Krossovka":"Кроссовки","Qora futbolka":"Чёрная футболка",
+"Qo‘l soati":"Наручные часы","Oq kepka":"Белая кепка","Krossovka":"Кроссовки","Sport krossovka":"Спортивные кроссовки","Sport xudi":"Спортивное худи","Qora xudi":"Чёрное худи","Oq ko‘ylak":"Белая рубашка","Klassik tufli":"Классические туфли","Klassik oyoq kiyim":"Классическая обувь","Klassik shim":"Классические брюки","Qora shim":"Чёрные брюки","Oddiy jinsi shim":"Повседневные джинсы","Casual krossovka":"Кроссовки в стиле casual","Oq krossovka":"Белые кроссовки","Casual shim":"Брюки в стиле casual","Casual futbolka":"Футболка в стиле casual","Casual xudi":"Худи в стиле casual","Qora futbolka":"Чёрная футболка",
 "Ryukzak":"Рюкзак","Sport shim":"Спортивные брюки","Samsung telefon":"Телефон Samsung","Noutbuk":"Ноутбук",
 "Smart soat":"Смарт-часы","Planshet":"Планшет","Bluetooth kolonka":"Bluetooth-колонка",
 "Gaming klaviatura":"Игровая клавиатура","Kompyuter sichqonchasi":"Компьютерная мышь","Foto kamera":"Фотокамера",
